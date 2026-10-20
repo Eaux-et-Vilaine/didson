@@ -107,6 +107,19 @@ CONSTRAINT c_fk_fsq_dsr_id foreign key (fsq_dsr_id) references did.t_didsonread_
 );
 comment on table did.t_fishsequence_fsq is 'table containing dubious eels';
 
+/*
+2026 Adaptation to new ARIS format
+*/
+
+SELECT * from did.t_didsonfiletemp_dsft as tdd 
+
+ALTER TABLE did.t_didsonreadresult_drr ADD COLUMN drr_sonar TEXT  NOT NULL DEFAULT 'didson';
+ALTER TABLE did.t_didsonreadresult_drr ADD COLUMN drr_watertemperature NUMERIC  NULL;
+
+
+
+SELECT * FROM did.t_didsonfile_dsf
+
 
 
 /*
