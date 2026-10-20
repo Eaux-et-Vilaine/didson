@@ -252,10 +252,10 @@ for (i in 1:length(chemins)) {
     # en fin de boucle empilement des fichiers
     if (i == 1) {
       all_t_poissonsfiletemp_psf <- t_poissonsfile_psf
-      all_t_arisfiletemp_dsft <- t_arisfiletemp_dsft
+      all_t_arisfiletemp_asft <- t_arisfiletemp_dsft
     } else {
       all_t_poissonsfiletemp_psf <- rbind(all_t_poissonsfiletemp_psf, t_poissonsfile_psf)
-      all_t_arisfiletemp_dsft <- rbind(all_t_arisfiletemp_dsft, t_arisfiletemp_dsft)
+      all_t_arisfiletemp_asft <- rbind(all_t_arisfiletemp_asft, t_arisfiletemp_dsft)
     }
   } # end if poissons_end>=poissons_start
 }
@@ -278,14 +278,14 @@ colnames(all_t_poissonsfiletemp_psf) <-
   tolower(gsub("\\s", "", str_c(
     "psf_", colnames(all_t_poissonsfiletemp_psf)
   )))
-colnames(all_t_arisfiletemp_dsft) <-
+colnames(all_t_arisfiletemp_asft) <-
   tolower(gsub("\\s", "", str_c(
-    "dsft_", colnames(all_t_arisfiletemp_dsft)
+    "asft_", colnames(all_t_arisfiletemp_asft)
   )))
-colnames(all_t_arisfiletemp_dsft)[11] <- "dsft_csotmincluster_cm2"
-colnames(all_t_arisfiletemp_dsft)[18] <- "dsft_unknown"
-stopifnot(sum(duplicated(all_t_arisfiletemp_dsft$dsft_id)) == 0)
-# all_t_arisfiletemp_dsft[duplicated(all_t_arisfiletemp_dsft$dsft_id),]
+
+colnames(all_t_arisfiletemp_asft)[20] <- "asft_unknown"
+stopifnot(sum(duplicated(all_t_arisfiletemp_asft$asft_id)) == 0)
+# all_t_arisfiletemp_asft[duplicated(all_t_arisfiletemp_asft$dsft_id),]
 # Creation des tables temporaires.
 
 con <- dbConnect(Postgres(),
@@ -296,8 +296,9 @@ con <- dbConnect(Postgres(),
   password = password
 )
 # DBI::dbExecute(con, "drop table if exists did.t_arisfiletemp_dsft")
-tt <- DBI::Id(schema = "did", table = "t_arisfiletemp_dsft")
-DBI::dbWriteTable(con, name = tt, value = all_t_arisfiletemp_dsft, overwrite = TRUE)
+tt <- DBI::Id(schema = "did", table = "t_arisfiletemp_asft")
+DBI::dbWriteTable(con, name = tt, value = all_t_arisfiletemp_asft, overwrite = TRUE)
+# DBI::dbExecute(con, "drop table if exists did.t_poissonsfiletemp_psf")
 ttp <- DBI::Id(schema = "did", table = "t_poissonsfiletemp_psf")
 DBI::dbWriteTable(con, name = ttp, value = all_t_poissonsfiletemp_psf, overwrite = TRUE)
 
@@ -319,7 +320,7 @@ con <- dbConnect(Postgres(),
     password= password)
 #DBI::dbExecute(con, "drop table if exists did.t_arisfiletemppb_dsft")
 tt <- DBI::Id(schema = "did",    table = "t_arisfiletemppb_dsft")
-DBI::dbWriteTable(con, name=tt,  value = all_t_arisfiletemp_dsft, overwrite = TRUE)
+DBI::dbWriteTable(con, name=tt,  value = all_t_arisfiletemp_asft, overwrite = TRUE)
 ttp <- DBI::Id(schema = "did",    table = "t_poissonsfiletemppb_psf")
 DBI::dbWriteTable(con, name=ttp,  value = all_t_poissonsfiletemp_psf, overwrite = TRUE)
 
