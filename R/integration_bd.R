@@ -25,7 +25,7 @@ password <- Sys.getenv("passmercure")
 user <-  Sys.getenv("usermercure")
 Sys.timezone()
 #Sys.setenv(TZ='GMT')
-datawd <- "C:/temp/2024_2025/"
+datawd <- "C:/temp/2025_2026/"
 #######################################################################
 ## essai de connection à la base didson
 #req<-new("RequeteODBC")
@@ -41,18 +41,18 @@ datawd <- "C:/temp/2024_2025/"
 # récupération du fichier excel
 
 
-xls.file <- str_c(datawd, "depouillement_2024_TOTAL2.xlsx")
+xls.file <- str_c(datawd, "depouillement_2025_TOTAL1.xlsx")
 file.exists(xls.file)
 ta <- readxl::read_xlsx(
     path = xls.file,
     sheet = "depouillement",
-    range = readxl::cell_cols("A:S"),
+    range = readxl::cell_cols("A:T"),
     col_names = TRUE,
     col_types =
         c(
             rep("date", 2),
             "text",
-            rep("numeric", 4),
+            rep("numeric", 5),
             "logical",
             "text",
             #"character", # to fix when format is 1970 see below erreur 2023
@@ -75,9 +75,11 @@ head(ta$dsf_timeinit)
 #head(as.POSIXct(format(ta$dsf_timeinit), tz="Europe/Paris"))
 ta$dsf_timeinit <- as.POSIXct(format(ta$dsf_timeinit), tz="Europe/Paris")
 # ATTENTION LORS DU CHANGEMENT d'HEURE ON PEUT VIRER LES TIMES ! vérifier la sortie !
+# BIEN METTRE 03:00 et pas 02:00 sur la date de fin de la dernière ligne avant changement d'heure
 ta$dsf_timeend <- as.POSIXct(format(ta$dsf_timeend), tz="Europe/Paris")
 ta$dsr_readinit <- as.POSIXct(format(ta$dsr_readinit), tz="Europe/Paris")
 ta$dsr_readend <- as.POSIXct(format(ta$dsr_readend), tz="Europe/Paris")
+ta$dsf_position <- tolower(ta$dsf_position)
 
 # vérifier que le nom du fichier correspond bien à la date
 View(head(ta))
@@ -92,7 +94,7 @@ ta <- ta[!(ta$dsr_csotdb == "echo" & !is.na(ta$dsr_csotdb)), ]
 
 # check this because it may mean that you are missing some files
 ta <- ta[!is.na(ta$dsf_filename), ]
-ta <- ta[!is.na(ta$dsf_fls_id), ]  # CHECK WHAT YOU DO HERE
+ta <- ta[!is.na(ta$dsf_fls_id), ]  # CHECK WHAT YOU DO HERE 
 ta$dsf_readok <- TRUE
 ta$dsf_readok[is.na(ta$dsr_eelplus)] <- FALSE
 # nrow(ta)
@@ -117,18 +119,11 @@ dsf[is.na(dsf$dsf_filename), ]
 
 
 
-table(dsf$dsf_distancestart) # 5 9232
-# 2015 correction
+table(dsf$dsf_distancestart) 
+# 3    4 4.83  4.9 4.91    5 
+# 42 2947  542  344  661  488 
 
-#-7 3.75    5   =>  3.75    5
-# 136 1500 5449 =>  1500 5585
-# 2016
-# 5 8516
-# 2018
-# 5 7435
-# 2019
-# 5
-# 5621
+
 # Pour dsf je selectionne les données uniques (parfois plusieurs lectures pour un fichier) dans dsr , plus loin, on gardera ces doublons
 dupl <- dsf$dsf_filename[duplicated(dsf$dsf_filename)]
 # 2015 10608
@@ -138,6 +133,7 @@ dupl <- dsf$dsf_filename[duplicated(dsf$dsf_filename)]
 # 2022 0
 # 2023 11
 # 2024 1 => viré c'est une erreur
+# 2025 0
 #stopifnot(is.null(dupl))
 dsf <- dsf[!duplicated(dsf$dsf_filename), ]
 # 2015 8886
@@ -145,7 +141,8 @@ dsf <- dsf[!duplicated(dsf$dsf_filename), ]
 # 2018 7681
 # 2019 9552
 # 2023 9471
-# 2025 9229
+# 2024 9229
+# 2025 8373 # commence en novembre
 #str(dsf)
 #dsf<-prepare_for_sql(dsf) # quote character et POSIXt>> character
 #str(dsf)
@@ -188,6 +185,7 @@ dsf$dsf_position <- tolower(dsf$dsf_position)
 #sqldf("select max( dsr_id) from did.t_didsonread_dsr")
 # 2016 36058
 #2017 38169
+#
 con <- dbConnect(Postgres(), 		
     dbname="didson", 		
     host=host,
@@ -223,7 +221,7 @@ DBI::dbExecute(con, statement =
         dsf_readok,
         dsf_filename
  from temp_dsf"
-) # 9993 # 8373 # 9471 # 9229
+) # 9993 # 8373 # 9471 # 9229 # 8683
 
 
 
@@ -348,6 +346,6 @@ DBI::dbExecute(con, statement =
         "update did.t_didsonread_dsr set
         dsr_readinit=temp_dsr.dsr_readinit::timestamp FROM temp_dsr
         WHERE (t_didsonread_dsr.dsr_dsf_id, t_didsonread_dsr.dsr_readend::timestamp)=(temp_dsr.dsr_dsf_id,temp_dsr.dsr_readend::timestamp)"
-) # 4021 #3194 #3213
+) # 4021 #3194 #3213 # 1264
 
 # !! CHECK THAT dsr_readinit has not shifted from the content in R
