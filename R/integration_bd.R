@@ -21,8 +21,8 @@ if (!exists("userdistant") |
     !exists("passworddistant"))
     stop('Il faut configurer Rprofile.site avec les bons mots de passe et user')
 host <- Sys.getenv("hostmercureinternal") #"hostmercure")  
-password <- Sys.getenv("passmercure") 
-user <-  Sys.getenv("usermercure")
+password <- Sys.getenv("passcedric") 
+user <-  Sys.getenv("usercedric")
 Sys.timezone()
 #Sys.setenv(TZ='GMT')
 datawd <- "C:/temp/2025_2026/"
