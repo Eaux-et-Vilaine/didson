@@ -10,7 +10,7 @@ require("safer")
 require("getPass")
 require('DBI') # mimict sql queries in a data.frame
 require('RPostgres') # one can use RODBC, here I'm using direct connection via the sqldf package
-setwd("C:/workspace/aris")
+setwd("C:/workspace/didson")
 
 
 
@@ -320,9 +320,9 @@ con <- dbConnect(Postgres(),
     password= password)
 #DBI::dbExecute(con, "drop table if exists did.t_arisfiletemppb_dsft")
 tt <- DBI::Id(schema = "did",    table = "t_arisfiletemppb_dsft")
-DBI::dbWriteTable(con, name=tt,  value = all_t_arisfiletemp_asft, overwrite = TRUE)
+DBI::dbWriteTable(con, name= tt,  value = all_t_arisfiletemp_asft, overwrite = TRUE)
 ttp <- DBI::Id(schema = "did",    table = "t_poissonsfiletemppb_psf")
-DBI::dbWriteTable(con, name=ttp,  value = all_t_poissonsfiletemp_psf, overwrite = TRUE)
+DBI::dbWriteTable(con, name = ttp,  value = all_t_poissonsfiletemp_psf, overwrite = TRUE)
 
 
 

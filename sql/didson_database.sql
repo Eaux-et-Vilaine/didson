@@ -113,7 +113,11 @@ comment on table did.t_fishsequence_fsq is 'table containing dubious eels';
 
 SELECT * from did.t_didsonfiletemp_dsft as tdd 
 
-ALTER TABLE did.t_didsonreadresult_drr ADD COLUMN drr_sonar TEXT  NOT NULL DEFAULT 'didson';
+ALTER TABLE did.t_didsonfiles_dsf  ADD COLUMN dsf_sonar TEXT  NOT NULL DEFAULT 'Didson';
+-- After integration of 2025-2026 we change the default
+ALTER TABLE did.t_didsonfiles_dsf  ALTER COLUMN dsf_sonar SET DEFAULT 'Aris';
+
+
 ALTER TABLE did.t_didsonreadresult_drr ADD COLUMN drr_watertemperature NUMERIC  NULL;
 
 

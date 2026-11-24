@@ -41,7 +41,7 @@ datawd <- "C:/temp/2025_2026/"
 # récupération du fichier excel
 
 
-xls.file <- str_c(datawd, "depouillement_2025_TOTAL1.xlsx")
+xls.file <- str_c(datawd, "depouillement_2025_TOTAL.xlsx")
 file.exists(xls.file)
 ta <- readxl::read_xlsx(
     path = xls.file,
@@ -124,8 +124,11 @@ table(dsf$dsf_distancestart)
 # 42 2947  542  344  661  488 
 
 
-# Pour dsf je selectionne les données uniques (parfois plusieurs lectures pour un fichier) dans dsr , plus loin, on gardera ces doublons
+# Pour dsf je selectionne les données uniques 
+# (parfois plusieurs lectures pour un fichier) dans dsr , plus loin,
+#  on gardera ces doublons
 dupl <- dsf$dsf_filename[duplicated(dsf$dsf_filename)]
+
 # 2015 10608
 # 2016 7
 # 2018 1
@@ -171,6 +174,10 @@ dsf <- dsf[!is.na(dsf$dsf_timeinit),]
 
 dsf$dsf_position <- tolower(dsf$dsf_position)
 
+# 2025-2026
+# There has been an error in the measurement on the cabl
+# NE PAS GARDER EN 2026-2027 !!!!!!!!!!!!
+dsf$dsf_depth[dsf$dsf_depth == -4.5 & !is.na(dsf$dsf_depth)] <- -3.7
 
 
 #sqldf("alter table did.t_didsonfiles_dsf drop CONSTRAINT c_ck_dsf_incl")
@@ -199,6 +206,7 @@ DBI::dbExecute(con, "CREATE TABLE temp_dsf (like did.t_didsonfiles_dsf)")
 DBI::dbWriteTable(con, "temp_dsf", dsf, overwrite = TRUE)
 # so now we have gained one to two hours ... figure...
 # this seems to work 	(cast(dsf_timeinit as timestamptz) at time zone 'GMT')::timestamptz 
+
 DBI::dbExecute(con, statement =
     "insert into did.t_didsonfiles_dsf(
         dsf_timeinit,
@@ -222,7 +230,6 @@ DBI::dbExecute(con, statement =
         dsf_filename
  from temp_dsf"
 ) # 9993 # 8373 # 9471 # 9229 # 8683
-
 
 
 
@@ -265,6 +272,7 @@ dsr$dsr_csotdb <- as.numeric(gsub(",", ".", dsr$dsr_csotdb))
 #dsr$dsr_eelminus<-as.numeric(dsr$dsr_eelminus)
 dsr$dsr_eelminus[is.na(dsr$dsr_eelminus)] <- 0
 dsr$dsr_eelplus[is.na(dsr$dsr_eelplus)] <- 0
+dsr$dsr_complete[dsr$dsr_complete == "eg"] <- 1
 dsr$dsr_complete <- as.logical(as.numeric(dsr$dsr_complete))
 dsr$dsr_complete[is.na(dsr$dsr_complete)] <- FALSE
 #dsr[is.na(dsr$dsr_reader),"dsr_readinit"]
@@ -290,6 +298,7 @@ table(dsr$dsr_reader)
 #70     3124
 #1182   1827 
 #500     2713
+#315     1156
 dsf <- DBI::dbGetQuery(con,"select * from   did.t_didsonfiles_dsf")
 dsf <- dsf[, c("dsf_id", "dsf_filename")]
 
@@ -340,12 +349,12 @@ DBI::dbExecute(con, statement =
         dsr_muletscore,
         dsr_fryscore,
         dsr_comment from temp_dsr"
-) # 4021 #3194 # 3009 #3213
+) # 4021 #3194 # 3009 #3213 # 1471
 
 DBI::dbExecute(con, statement =        
         "update did.t_didsonread_dsr set
         dsr_readinit=temp_dsr.dsr_readinit::timestamp FROM temp_dsr
         WHERE (t_didsonread_dsr.dsr_dsf_id, t_didsonread_dsr.dsr_readend::timestamp)=(temp_dsr.dsr_dsf_id,temp_dsr.dsr_readend::timestamp)"
-) # 4021 #3194 #3213 # 1264
+) # 4021 #3194 #3213 # 1264 # 1471
 
 # !! CHECK THAT dsr_readinit has not shifted from the content in R
