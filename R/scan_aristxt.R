@@ -38,10 +38,10 @@ progress <- winProgressBar(
 
 con <- dbConnect(Postgres(),
   dbname = "didson",
-  host = host,
+  host = Sys.getenv("hostmercureinternal"),
   port = 5432,
-  user = user,
-  password = password
+  user =  Sys.getenv("usermercure"),
+  password = Sys.getenv("passmercure")
 )
 drr_id <- dbGetQuery(con, "select drr_id from did.t_didsonreadresult_drr
 join did.t_didsonfiles_dsf on drr_dsf_id=dsf_id where dsf_timeinit>'2013-09-01'")
@@ -285,15 +285,54 @@ colnames(all_t_arisfiletemp_asft) <-
 
 colnames(all_t_arisfiletemp_asft)[20] <- "asft_unknown"
 stopifnot(sum(duplicated(all_t_arisfiletemp_asft$asft_id)) == 0)
-# all_t_arisfiletemp_asft[duplicated(all_t_arisfiletemp_asft$dsft_id),]
+#id_duplicated <- all_t_arisfiletemp_asft[duplicated(all_t_arisfiletemp_asft$asft_id),"asft_id"]
+#all_t_arisfiletemp_asft[all_t_arisfiletemp_asft$asft_id %in% id_duplicated,]
+# all_t_arisfiletemp_asft[duplicated(all_t_arisfiletemp_asft$asft_id),]
 # Creation des tables temporaires.
 
+# fix bug with date in ARIS files ----------------------------------------------
+#' @param filename : a vector of filename
+#' @return A vector of date
+get_date_from_filename <- function(filename){
+  d <- str_split(filename,"_")
+  d <- sapply(d, function(X)X[1])
+  d <- as.Date(d)
+  return(d)
+}
+
+#' @param filename : a vector of filename
+#' @return A vector of horodate formatted like hh:mm:ss
+get_hms_from_filename <- function(filename){
+  d <- str_split(filename,"_")
+  t <- sapply(d, function(X)X[2])
+  hour <- substring(t,1,2)
+  minute <- substring(t,3,4)
+  second <- substring(t,5,6)
+  horodate <- paste0(hour,":" , minute, ":", second)
+  return(lubridate::hms(horodate))
+}
+
+date <- get_date_from_filename(all_t_arisfiletemp_asft$asft_filename)
+time <- get_hms_from_filename(all_t_arisfiletemp_asft$asft_filename)
+
+all_t_arisfiletemp_asft$asft_date <- date
+all_t_arisfiletemp_asft$asft_start <- sprintf("%02d:%02d:%02d",
+                                              lubridate::hour(time),
+                                              lubridate::minute(time),
+                                              lubridate::second(time))
+end <- time + lubridate::minutes(30)
+all_t_arisfiletemp_asft$asft_end  <- sprintf("%02d:%02d:%02d",
+                                             lubridate::hour(end),
+                                             lubridate::minute(end),
+                                             lubridate::second(end))
+
+
 con <- dbConnect(Postgres(),
-  dbname = "didson",
-  host = host,
-  port = 5432,
-  user = user,
-  password = password
+                 dbname = "didson",
+                 host = Sys.getenv("hostmercureinternal"),
+                 port = 5432,
+                 user =  Sys.getenv("usermercure"),
+                 password = Sys.getenv("passmercure")
 )
 # DBI::dbExecute(con, "drop table if exists did.t_arisfiletemp_dsft")
 tt <- DBI::Id(schema = "did", table = "t_arisfiletemp_asft")
@@ -312,12 +351,13 @@ DBI::dbWriteTable(con, name = ttp, value = all_t_poissonsfiletemp_psf, overwrite
 # bout de script pour fichiers manquants (A ne lancer que pour ajouter les fichiers supplémentaires si erreur
 ########################################################
 
-con <- dbConnect(Postgres(), 		
-    dbname="didson", 		
-    host=host,
-    port=5432, 		
-    user= user, 		
-    password= password)
+con <- dbConnect(Postgres(),
+                 dbname = "didson",
+                 host = Sys.getenv("hostmercureinternal"),
+                 port = 5432,
+                 user =  Sys.getenv("usermercure"),
+                 password = Sys.getenv("passmercure")
+)
 #DBI::dbExecute(con, "drop table if exists did.t_arisfiletemppb_dsft")
 tt <- DBI::Id(schema = "did",    table = "t_arisfiletemppb_dsft")
 DBI::dbWriteTable(con, name= tt,  value = all_t_arisfiletemp_asft, overwrite = TRUE)
