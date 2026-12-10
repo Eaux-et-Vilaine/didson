@@ -117,7 +117,10 @@ ta$dsf_readok[is.na(ta$dsr_eelplus)] <- FALSE
 dsf <- ta[, grep("dsf", colnames(ta))]
 dsf[is.na(dsf$dsf_filename), ]
 
-
+# TODO 2027 check this, added 2026 but not tested.
+if (grepl("_HF", dsf$dsf_filename[1])){
+  dsf$dsf_filename <- gsub("HF_", "", dsf$dsf_filename)
+}
 
 table(dsf$dsf_distancestart) 
 # 3    4 4.83  4.9 4.91    5 
