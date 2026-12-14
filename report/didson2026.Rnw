@@ -109,6 +109,7 @@
 \definecolor{purpleclair}{RGB}{115,0,171}
 \definecolor{violetred}{RGB}{208,32,144}
 
+\newcommand{\TODO}[2][orange]{\textcolor{#1}{TODO : #2}}
 %------------------------------------------------
 %  HYPERLIENS
 %------------------------------------------------
@@ -302,7 +303,7 @@ keepaspectratio]{frontpage.png}%
 \begin{minipage}{0.28\textwidth}
 \par\sffamily\selectfont
 \Large 
-Suivi de la dévalaison d'anguilles argentées en 2024-2025 (quatorzième
+Suivi de la dévalaison d'anguilles argentées en 2025-2026 (quatorzième
 année) sur la Vilaine à l'aide d'un sonar.\\
 \vspace{1cm}\\
 \includegraphics[width=0.7\textwidth]{logo_EV} 
@@ -317,7 +318,7 @@ année) sur la Vilaine à l'aide d'un sonar.\\
 Date d'édition :\\}
 \color{orange_EV}
 \Large
-Juin 2026
+Novembre 2026
 \end{center}
 \vspace{1cm}\\
 \end{minipage}
@@ -375,9 +376,9 @@ Gérard Eriau\par
 \vspace{10mm}
 \color{bleu_EV}
 { \huge  \bfseries{Suivi de la dévalaison d'anguilles argentées sur la Vilaine
-à l'aide d'un didson}}\\ 
+à l'aide d'un aris}}\\ 
 \bigskip
-{ \LARGE en 2024--2025 (12ème année)}
+{ \LARGE en 2025--2026 (14ème année)}
 
 \noindent
 {\color{turquoise_EV}\rule{0.9\textwidth}{1.8pt}}\\
@@ -387,7 +388,7 @@ Eriau}}}
 \end{center}
 \end{minipage}
 \vfill
-\hfill \Large Juin 2026
+\hfill \Large Novembre 2026
 
 \normalsize
 
@@ -929,75 +930,74 @@ load(file = str_c(datawdy,"bestg.Rdata")) # the best
 \pagestyle{stylestandard}
 \begin{abstract}
     
-Les dévalaisons d'anguilles argentées ont été suivies pendant 13 ans, à l'aide d'un sonar multifaisceaux (didson). 
-Cette année, Eaux&Vilaine a fait l'acquisition un nouveau sonar (Aris). Des
+Les dévalaisons d'anguilles argentées ont été suivies pendant 13 ans, à l'aide d'un sonar multifaisceaux (Didson). 
+Cette année, Eaux & Vilaine a fait l'acquisition d'un nouveau sonar (Aris). Des
 problèmes techniques importants, et les problèmes d'acquisition sur l'ancien
-matériel ont empêché de réaliser la 14 ème année de suivi.
-Le sonar (ARIS) a été placé au même endroit que le didson
+matériel, ont empêché de réaliser correctement la 14ème année de suivi.
+Le sonar (Aris) a été placé au même endroit que le Didson
 sur un rail porteur au niveau du quatrième pertuis de vannes du barrage d'Arzal à la limite de l'estuaire de la Vilaine.
- Sur les 13 années,  \num{\Sexpr{round(vvv$Nprim04all)}} anguilles
- argentées ont été comptées lors des dépouillements. En \Sexpr{saison},
- \num{\Sexpr{round(vvv$Nprim04allCY)}} anguilles ont été comptées. L'efficacité de
- la détection a été calculée en fonction de la taille des anguilles, de la
- position du didson et de la distance au didson. Les effectifs migrants sont
- calculés en extrapolant à l'ensemble de la vanne le pourcentage de surface de
- suivi par le sonar, puis en utilisant le ratio des débits de la vanne 4 aux
- autres vannes.
- En 2025-2026, les effectifs suivis pour les configurations correctes, 
- c'est à dire quand le didson est bien positionné par rapport aux écoulements,
-  en surface et au fond sur la vanne (N=\num{\Sexpr{vvv$Nprim04.odot}}),  
-  ont été extrapolés à l'ensemble des vannes
-  (N=\num{\Sexpr{vvv$N.odot}}).
-  Lorsque le didson est mal placé, les effectifs sont estimés à partir des densités du jour même 
-  (N=\num{\Sexpr{vvv$N.oplus}}). Un modèle calé sur l'ensemble des journées de
-  suivi estime les effectifs lorsque le didson n'était pas en
-  mesure d'apporter une estimation journalière 
-  (N=\num{\Sexpr{vvv$N.otimes}}).
-  En 2025-2026, l'estimation
-  quantitative de la dévalaison sur la Vilaine, sur la période de suivi,
-  s'établit à (N=\num{\Sexpr{vvv$N}}) soit \Sexpr{vvv$total_weight} tonnes, mais
-  le suivi des crues principales a été perdu. Les tendances interannuelles de
-  cette migration sont détaillées dans le rapport et montrent globalement une tendance à la baisse.\\
+Sur les 13 années,  \num{\Sexpr{round(vvv$Nprim04all)}} anguilles
+argentées ont été comptées lors des dépouillements. En \Sexpr{saison},
+\num{\Sexpr{round(vvv$Nprim04allCY)}} anguilles ont été comptées. L'efficacité de
+la détection a été calculée en fonction de la taille des anguilles, de la
+position du didson et de la distance au didson. Les effectifs migrants sont
+calculés en extrapolant à l'ensemble de la vanne le pourcentage de surface de
+suivi par le sonar, puis en utilisant le ratio des débits de la vanne 4 aux
+autres vannes.
+En 2025-2026, les effectifs suivis pour les configurations correctes, 
+c'est à dire quand le didson est bien positionné par rapport aux écoulements,
+en surface et au fond sur la vanne (N=\num{\Sexpr{vvv$Nprim04.odot}}),  
+ont été extrapolés à l'ensemble des vannes
+(N=\num{\Sexpr{vvv$N.odot}}).
+Lorsque le didson est mal placé, les effectifs sont estimés à partir des densités du jour même 
+(N=\num{\Sexpr{vvv$N.oplus}}). Un modèle calé sur l'ensemble des journées de
+suivi estime les effectifs lorsque le didson n'était pas en
+mesure d'apporter une estimation journalière 
+(N=\num{\Sexpr{vvv$N.otimes}}).
+En 2025-2026, l'estimation
+quantitative de la dévalaison sur la Vilaine, sur la période de suivi,
+s'établit à (N=\num{\Sexpr{vvv$N}}) soit \Sexpr{vvv$total_weight} tonnes, mais
+le suivi des crues principales a été perdu. Les tendances interannuelles de
+cette migration sont détaillées dans le rapport et montrent globalement une tendance à la baisse.
   
-  Mots clés : anguille argentée \sep migration \sep dévalaison \sep didson \sep
-	Vilaine.
-    
+Mots clés : anguille argentée \sep migration \sep dévalaison \sep didson \sep
+Vilaine.
+
   \textit{  
   \centering{\textbf{Abstract}}\\
   \smallskip
- Silver eel migrations were monitored for thirteen year, using a multibeam sonar
- (didson). This year the didson was replaced by a ARIS sonar, which failed
- quite early in the season and the connexion to the didson put in replacement
- failed also probably due to cable defect (connexion issues), so the monitoring
- is incomplete for 2025-2026.
- The aris was positionned, similarly to the didson, on a guiding rail
- at the level of the fourth sluice gate of the Arzal dam at the limit of the Vilaine estuary.
- Over 13 years, \num{\Sexpr{round(vvv$Nprim04all)}} silver eels
- silver were counted during the readings. In \Sexpr{saison},
- \num{\Sexpr{round(vvv$Nprim04allCY)}} eels have been counted. The effectiveness of
- the detection was calculated according to the size of the eels, the
- position of the didson and distance to the didson. To extrapolate the
- numbers of silver eel to the entire dam, the percentage of gate area monitored
- by sonar, and the ratio of the flow rates from gate 4 to other gates were used.
- In  2025-2026, numbers monitored for the correct setting,
- i.e. when the didson was well positioned in relation to the flows,
-  at the surface and at the bottom on the gate (N = \num{\Sexpr{vvv$Nprim04.odot}}),
-  have been extrapolated to all gates
-  (N = \num{\Sexpr{vvv$N.odot}}).
-  When the didson  was the wrong position, numbers are estimated from
-  densities of the same day (N = \num {\Sexpr{vvv$N.oplus}}). A model based on all days of
-  monitoring was calibrated to estimate the numbers when the didson was not
-  capable of providing a daily estimate of the migration
-  (N = \num{\Sexpr{vvv$N.otimes}}).
-  In  2025-2026, a quantitative estimation of downstream migration on the
-  Vilaine, over the monitoring period is established at (N = \num
-  {\Sexpr{vvv$N}}) or \Sexpr{vvv$total_weight} tonnes,
-  but the largest flood events were missed.
-  The interannual trends of this migration are detailed in the
-  report and show and overall decreasing trend.
-}
+Silver eel migrations were monitored for thirteen year, using a multibeam sonar
+(didson). This year the didson was replaced by a Aris sonar, which failed
+quite early in the season and the connexion to the didson put in replacement
+failed also probably due to cable defect (connexion issues), so the monitoring
+is incomplete for 2025-2026.
+The Aris was positionned, similarly to the Didson, on a guiding rail
+at the level of the fourth sluice gate of the Arzal dam at the limit of the Vilaine estuary.
+Over 13 years, \num{\Sexpr{round(vvv$Nprim04all)}} silver eels
+silver were counted during the readings. In \Sexpr{saison},
+\num{\Sexpr{round(vvv$Nprim04allCY)}} eels have been counted. The effectiveness of
+the detection was calculated according to the size of the eels, the
+position of the didson and distance to the didson. To extrapolate the
+numbers of silver eel to the entire dam, the percentage of gate area monitored
+by sonar, and the ratio of the flow rates from gate 4 to other gates were used.
+In  2025-2026, numbers monitored for the correct setting,
+i.e. when the didson was well positioned in relation to the flows,
+at the surface and at the bottom on the gate (N = \num{\Sexpr{vvv$Nprim04.odot}}),
+have been extrapolated to all gates
+(N = \num{\Sexpr{vvv$N.odot}}).
+When the didson  was the wrong position, numbers are estimated from
+densities of the same day (N = \num {\Sexpr{vvv$N.oplus}}). A model based on all days of
+monitoring was calibrated to estimate the numbers when the didson was not
+capable of providing a daily estimate of the migration
+(N = \num{\Sexpr{vvv$N.otimes}}).
+In  2025-2026, a quantitative estimation of downstream migration on the
+Vilaine, over the monitoring period is established at (N = \num
+{\Sexpr{vvv$N}}) or \Sexpr{vvv$total_weight} tonnes,
+but the largest flood events were missed.
+The interannual trends of this migration are detailed in the
+report and show and overall decreasing trend.}
 
- Keywords: \textit{silver eel} \sep \textit{downtream migration}
+Keywords : \textit{silver eel} \sep \textit{downtream migration}
      \sep \textit{didson} \sep \textit{Vilaine}.
   
 \end{abstract}
@@ -1030,9 +1030,9 @@ de la nature (UICN) à classer l'espèce comme "en danger critique
 d'extinction". Il est ainsi très important d'analyser l'effet des mesures de
 gestion et de restauration prises au niveau national pour déterminer si nous
 sommes en train de restaurer ses populations.
-L'objectif à long
-terme fixé par le  plan de restauration de l'anguille est la restauration de la
-biomasse d'anguilles argentées à 40 \% du niveau sans impact anthropique. Pour évaluer l'atteinte des objectifs de
+L'objectif à long terme fixé par le  plan de restauration de l'anguille est la
+restauration de la biomasse d'anguilles argentées à 40 \% du niveau sans impact anthropique. 
+Pour évaluer l'atteinte des objectifs de
 ce plan par les états membres, la commission européenne demande,
 dans son règlement, de quantifier la biomasse d'anguilles
 argentées \footnote{Les anguilles argentées sont les individus encore immatures
@@ -1053,11 +1053,10 @@ Ce dernier extrapole une estimation de l'abondance moyenne
 d'anguilles à partir des données de pêches
 électriques d'anguilles jaunes sur l'ensemble du territoire français.
 Pour le rapportage, les données de ce modèle sont complétées par un suivi sur
- les rivières index, un réseau de bassins versants
- ateliers, auquel est intégré la Vilaine \citep{briand_index_2016}.
+les rivières index, un réseau de bassins versants
+ateliers, auquel est intégré la Vilaine \citep{briand_index_2016}.
 
-La Vilaine est l'un des fleuves intégré à ce réseau.
-Un sonar multifaisceaux didson a été placé  en 2012 sur une poutre HEB au droit
+Un sonar multifaisceaux didson a été placé en 2012 sur une poutre HEB au droit
 de la vanne 4 du barrage.
 Ce dernier renvoit des images, interprétables comme des vidéos, sur un faisceau
 d'une taille réduite (25m$^2$). La lecture des échos radar
@@ -1079,12 +1078,20 @@ permettre d'extrapoler les comptages d'anguilles observées au didson à
 l'ensemble du fleuve. Le rapport qui suit propose le recalcul de l'ensemble des
 migrations depuis le début du suivi, et fait en particulier la synthèse des
 résultats \Sexpr{saison}. Les résultats sont comparés aux résultats des saisons
-2012--2013 à 2021--2022
+2012--2013 à 2024--2025
 \citep{briand_suivi_2014,briand_suivi_2015,briand_suivi_2016,briand_suivi_2017,
 briand_suivi_2018,briand_suivi_2019, briand_suivi_2021, briand_suivi_2022,
 briand_suivi_2023, briand_suivi_2024, briand_suivi_2025}.
-\section{Matériel et méthodes}
 
+Pour la saison 2025--2026, le sonar multifaisceaux didson a été remplacé par son
+successeur, le aris, et positionné en lieu et place de celui-ci sur la poutre
+HEB au droit de la vanne 4 du barrage. Le faisceau du aris est comparable en
+hauteur et largeur avec celui de son prédécesseur, mais il peut enregistrer
+sur plus de 10 mètres de longueur et donc augmenter l'aire de suivi du pertuis.
+L'autre amélioration est une image de meilleure qualité, qui doit permettre de
+mieux discerner les anguilles.
+
+\section{Matériel et méthodes}
 
 
 % METTRE EVAL TRUE / FALSE POUR CALCULER/ACCELERER 
@@ -1892,6 +1899,7 @@ dsfindexOKex3 <- unique(d3ej[indexOKex3, "dsf_id"])
 
 
 \subsection{Description du site}
+
 Le barrage d'Arzal-Camoël est construit à 10 kilomètres de l'embouchure de la
 Vilaine. Il a été édifié entre 1965 et 1970 et est constitué d'un pertuis
 central de 160 mètres comprenant 5 vannes, d'une écluse et d'une digue en terre
@@ -1931,60 +1939,52 @@ de batardage de la vanne. Le didson est placé à l'abri des corps dérivants.}
 
 
 
-
-
-
-
-
 \subsection{Description du matériel}
 
-Le système d'enregistrement est composé d'un sonar multifaisceaux (didson de
-Soundmetrics) équipé par un rotateur (Soundmetrics, X2) permettant de guider le
-didson dans un positionnement vertical et latéral (Figure
-\ref{didson2017}). Le chariot du didson permet de le positionner à différentes
-profondeurs dans la colonne d'eau (Figure
-\ref{chariot}). Les images sont traitées à l'aide du logiciel de dépouillement
-didson V5.27.48 de la société Soundmetrics. 
-
-
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.3\textwidth]{didson.png}
-\caption[Le didson en 2017]{Le didson en 2017.
-}
-\label{didson2017}
-\end{figure}
+Le système d'enregistrement est composé d'un sonar multifaisceaux (Aris de
+Soundmetrics), mais sans rotateur contrairement à son prédécesseur (Figure
+\ref{aris2026}). Le chariot en inox permet de positionner le aris à
+différentes profondeurs dans la colonne d'eau, tandis qu'un support en PVC
+le maintient à une inclinaison de -7° (Figure \ref{arischariot}).
+L'acquisition est réalisée avec le logiciel ARIScope V2.10.5 et les images sont traitées à l'aide du
+logiciel de dépouillement ARISFish V2.8.0, tous deux de la société Soundmetrics.
 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.3\textwidth]{chariot}
-\caption[Chariot du didson]{Chariot du didson.}
-\label{chariot}
+\includegraphics[angle=270, width=0.4\textwidth]{any/aris.jpg}
+\caption[Le aris en 2026]{Le aris en 2026.}
+\label{aris2026}
 \end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[angle=270, width=0.4\textwidth]{any/arischariot.jpg}
+\caption[Chariot du aris]{Chariot du aris.}
+\label{arischariot}
+\end{figure}
+
 
 \subsection{Automatisation de la position verticale du didson}
 
-La position verticale du didson a été automatisée avec un treuil en novembre
-2017. Le treuil est relié à l'automate du barrage par une liaison
-ethernet et le pilotage des positionnements du didson se fait par 
+La position verticale du sonar multifaisceaux a été automatisée avec un treuil
+en novembre 2017. Le treuil est relié à l'automate du barrage par une liaison
+ethernet et le pilotage des positionnements du aris se fait par 
 l'interface graphique de l'Interface Homme Machine (IHM)
 (Figures \ref{automate2} et \ref{ihm}).
-Un système de gestion
-des câbles permet le déplacement vertical du didson à l'aide d'un chariot
-(Figure \ref{automate3}).
+Un système de gestion des câbles permet le déplacement vertical du aris à
+l'aide d'un chariot inox (Figure \ref{automate3}).
 En octobre 2021, les barragistes installent des commandes manuelles sur
 l'armoire électrique de la pile 4. Cela permet de shunter le programme de l'IHM
-et de retrouver plus facilement le Point d'Origne Machine (POM) du treuil.
+et de retrouver plus facilement le Point d'Origine Machine (POM) du treuil.
 
 %------------------------------------------
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{automate2.png}
 \caption[automatisation]{A Armoire électrique de commande du treuil,
-déportée sur la pile, B treuil avec codeur incrémental, C chariot de levage et
-de positionnement du didson (pour la sécurité). }
+déportée sur la pile 4, B treuil avec codeur incrémental, C chariot de levage
+et de positionnement du didson (pour la sécurité).}
 \label{automate2}
 \end{figure}
 %------------------------------------------
@@ -1992,21 +1992,21 @@ de positionnement du didson (pour la sécurité). }
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{automate3.png}
-\caption[automatisation]{Automatisation de la position verticale du didson. 1
+\caption[automatisation]{Automatisation de la position verticale du aris. 1
 chariot sur poutre HEB, 2 rail, 3 coffret électrique comprenant les éléments de
-contrôle de l'automate, 4 câble du didson (alimentation et signal) renforcé par une gaine, 5 guide
-câble, 6 câble de traction du didson, 7 poutre HEB du chariot de didson
-(plongeant en amont de la vanne), 8 treuil et chaise de protection, 9 poulie, 10 contrepoids assurant la
-tension du câble. }
+contrôle de l'automate, 4 câble du aris (alimentation et signal) renforcé par
+une gaine, 5 guide câble, 6 câble de traction du didson, 7 poutre HEB du chariot
+du aris (plongeant en amont de la vanne), 8 treuil et chaise de protection, 9
+poulie, 10 contrepoids assurant la tension du câble.}
 \label{automate3}
 \end{figure}
 %------------------------------------------
 %------------------------------------------
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.5\textwidth]{ihm2.png}
+\includegraphics[width=0.5\textwidth]{ihmsonar.jpg}
 \caption[automatisation]{Ecrans de contrôle et de programmation de la position
-du didson}
+du aris.}
 \label{ihm}
 \end{figure}
 %------------------------------------------
@@ -2018,7 +2018,7 @@ surface (Figure \ref{didsonsurface}). Lorsque l'écoulement s'effectuait
 par le fond, en période de plus fort débit, il a été placé en position basse, à
 80 cm du fond. Il a alors été programmé afin d'échantillonner alternativement
 une zone où une partie de l'écho se reflétait sur le fond, et une zone en pleine
-eau.\\
+eau.
 
 En 2013--2014, la stratégie d'échantillonnage a été revue : l'analyse des
 données 2012--2013 montre que l'écho sur le fond a pu générer une perte
@@ -2026,13 +2026,12 @@ d'efficacité du didson dans la zone d'écho. L'enregistrement près du fond a c
 effectué à -6.92 m (80 cm du fond) mais les angles du didson ont été réglés à 4
 et 6 ° pour que la zone d'acquisition reste en pleine eau. En surface,
 l'acquisition a été faite à angle constant \ang{-7} afin que la
-zone d'acquisition du didson reste sous la surface, pour éviter que les reflets à la surface de l'eau ne gênent la lecture (Figure
-\ref{echo}).
+zone d'acquisition du didson reste sous la surface, pour éviter que les reflets 
+à la surface de l'eau ne gênent la lecture. %(Figure \ref{echo})
 Des essais ont également été effectués en surface, et au fond, en alternant
 les directions du didson entre un angle élevé et une position droite,
-pour tenter de collecter des informations sur 
-la position verticale des anguilles en fonction
-des ouvertures de la vanne.  \\
+pour tenter de collecter des informations sur la position verticale des 
+anguilles en fonction des ouvertures de la vanne.
 
 En 2014--2015, la gestion du positionnement du didson a été fortement dépendante
 de la gestion de crise du barrage du fait des avaries répétées des vannes. Le
@@ -2087,12 +2086,10 @@ Un seul pic de crue a été observé en janvier avec des débits de l'ordre de 3
 \unit{\cubic\metre\per\second}
 
 En 2022--2023, il y a eu de nombreux plantages intempestifs du didson au cours
-de la saison.
-La majorité de ces derniers étaient liés à un problème d'accès au disque dur en
-début de saison.
-Le rotateur a également commencé à montrer des signes d'usure.
-La première crue a débuté le 20 décembre avec des débits de l'ordre de 
-380 \unit{\cubic\metre\per\second}. Après une période de débit plus faible, une deuxième
+de la saison. La majorité de ces derniers étaient liés à un problème d'accès au
+disque dur en début de saison. Le rotateur a également commencé à montrer des
+signes d'usure. La première crue a débuté le 20 décembre avec des débits de
+l'ordre de 380 \unit{\cubic\metre\per\second}. Après une période de débit plus faible, une deuxième
 crue à partir du 31 décembre a entraîné des débits de l'ordre de 350
 \unit{\cubic\metre\per\second}.
 Ces crues ont été suivies d'une période calme du 6 février au 9 mars, puis d'un
@@ -2112,41 +2109,77 @@ intervient dès octobre, à 700 \unit{\cubic\metre\per\second} en janvier et 120
 \unit{\cubic\metre\per\second} en février, et 400 \unit{\cubic\metre\per\second}
 début mars. Les lectures sont effectuées en continu. 
 
-En 2025--2026,TODO
+En 2025--2026, le aris remplace le didson, son prédécesseur. Il est mis en
+service le 7 novembre, subi une première avarie de communication du 9 au 17
+décembre, puis une panne le 23 décembre qui nécessitera son envoi sous
+garantie aux USA. Le aris est remis en place le 5 mars, après un bref dépannage
+par le didson du 8 au 20 janvier qui n'a pas fonctionné correctement.
+\TODO{Descriptif conditions hydro}
+1er pic 8-10 décembre 200m3
+mi-janvier 250-300
+fin janvier-début février 700
+
+Afin de protéger le aris de la corrosion, nous avons ajouté une anode
+sacrificielle en magnésium (Figure \ref{anodemg}) en plus de son anode en zinc.
+Les deux protections ont bien joué leur rôle, car des traces d'attaques sont visibles sur l'anode en
+zinc (Figure \ref{anodezn}) et celle en magnésium (Figure \ref{anode304,7g}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{any/anodemg2025}
+  \caption[Aris et anode Mg additionnelle]{Platine porteuse du sonar aris,
+  avec une anode en magnésium additionnelle de 320 grammes.}
+  \label{anodemg}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{any/anode304,7g}
+  \caption[Anode magnésium]{Anode en magnésium en fin de saison, avec des traces
+  d'attaque de corrosion.}
+  \label{anode304,7g}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{any/anodezn}
+  \caption[Anode zinc]{Anode du aris, en zinc, avec des marques de corrosion.}
+  \label{anodezn}
+\end{figure}
+
 
 %------------------------------------------
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{didsonA}
-\caption[schéma didson -7° 5-15m]{Schéma montrant la position du didson et
+\caption[schéma didson -7° 5-15m]{Schéma montrant la position du aris et
 la fenêtre d'échantillonnage couverte par l'appareil lorsque celui-ci est placé
 en volet 1 m sous la surface (-7°) pour détecter les anguilles migrant sur le
 volet. Les polygones de couleur représentent les différentes sections
-d'échantillonnage en fonction de la distance.}
+d'échantillonnage en fonction de la distance. Le aris échantillonne 
+\num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonA$area_intersect/vvv$listdidson$didsonA$area_migration_frame,1)}}\%
+de la fenêtre de passage supposée. \TODO{RECALCUL FENETRE}
+}
 \label{didsonsurface}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{didsonD1}
-\caption[schéma didson 0° 5-15m]{Fond 0° 5-15m, didson placé à -5.5 m NGF de
+\caption[schéma didson 0° 5-15m]{Fond 0° 5-15m, aris placé à -5.5 m NGF de
 profondeur lorsqu'il alterne entre des positions au fond et en surface à l 'aide
-du positionnement géré par l'automate. Le didson échantillonne 
+du positionnement géré par l'automate. Le aris échantillonne 
 \num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonD1$area_intersect/vvv$listdidson$didsonD1$area_migration_frame,1)}}\%
-de la fenêtre de passage supposée. 
+de la fenêtre de passage supposée. \TODO{A SUPPRIMER ?}
 }
 \label{didsonD1}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{didsonD2}
-\caption[schéma didson -7° 5-15m]{Fond -7° 5-15m, didson placé à -4.5 m NGF de
-profondeur avec un angle de -7°. Par rapport à la position en
-Figure \ref{didsonD1} le didson est remonté. L'angle de -7° permet d'éviter les
-échos sur la surface lorsque le didson est remonté en position haute par l'automate. Le didson
-échantillonne
-\num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonC2$area_intersect/vvv$listdidson$didsonC2$area_migration_frame,1)}}\%
-de la fenêtre de passage supposée.
+\caption[schéma didson -7° 5-15m]{Fond -7° 5-15m, aris placé à -4.5 m NGF de
+profondeur avec un angle de -7°, qui permet d'éviter les échos sur la surface
+lorsque le aris est remonté en position haute par l'automate. Le aris
+échantillonne \num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonC2$area_intersect/vvv$listdidson$didsonC2$area_migration_frame,1)}}\%
+de la fenêtre de passage supposée. \TODO{RECALCUL FENETRE}
 }
 \label{didsonD2}
 \end{figure}
@@ -2158,30 +2191,30 @@ Les paramètres décrivant le fonctionnement du barrage sont enregistrés toutes
 les dix minutes dans la base de données SIVA \footnote{SIVA=Système
 d'Information de la Vilaine et de ses Affluents}. Il s'agit :
 \begin{enumerate}
-\item Des niveaux d'ouverture des 5 vannes. 
-\item De la position des volets, 5 clapets flottants par lesquels sont évacués
+\item des niveaux d'ouverture des 5 vannes. 
+\item de la position des volets, 5 clapets flottants par lesquels sont évacués
 les débits du barrage lorsque le débit est suffisamment faible (entre 10 et 50 \unit{\cubic\metre\per\second}).
-\item Des débits transitant par la passe à poissons. 
-\item Des débits des siphons \footnote{Les siphons sont des tuyaux dont le
+\item des débits transitant par la passe à poissons. 
+\item des débits des siphons \footnote{Les siphons sont des tuyaux dont le
 fonctionnement gravitaire permet d'évacuer les lentilles d'eau salée
 s'accumulant en profondeur en amont du barrage, du fait du fonctionnement
 estival de l'écluse. Les siphons débouchent près de l'entrée de la passe à
 bassins en rive gauche de l'ouvrage.}. 
-\item Du débit de la Vilaine, calculé au niveau
+\item du débit de la Vilaine, calculé au niveau
 du pont de Cran, 30 kilomètres en amont du barrage d'Arzal.
-\item Des températures d'eau enregistrées au niveau de sondes en amont
+\item des températures d'eau enregistrées au niveau de sondes en amont
 et en aval du barrage.
-\item Des niveaux d'eau enregistrés en amont et en aval du barrage sur plusieurs
+\item des niveaux d'eau enregistrés en amont et en aval du barrage sur plusieurs
 sondes.
 \end{enumerate}
-Les données ont été collectées à partir de la base de données 
- et compilées par
+Les données ont été collectées à partir de la base de données et compilées par
 séquences de 30 minutes dans un format compatible avec celui du didson.
 
 D'autres données, au format journalier, comme les horaires de levers et couchers
 du soleil, ont été ajoutées à cette base. Les durées de pénombre civile correspondant à une position
 du soleil entre 0° et -6° ont été estimées à partir d'une durée de 24 minutes avant le lever 
 et après le coucher du soleil.
+
 \subsection{Calcul des débits}
 Les débits ont été re-calculés au droit du barrage d'Arzal car les formules de
 débit étaient fausses, particulièrement en période de forts débits, où
@@ -2231,16 +2264,42 @@ sur chaque vanne \citep{briand_note_2015}.}
 \subsection{Dépouillement des fichiers}\label{par_depouillement}
 
 Les fichiers sont recueillis au niveau du local de la passe (Figure
-\ref{vueaeriennebarrage}) à intervalles réguliers et rapatriés au siège de l'EPTB
-Vilaine. Ils sont ensuite traités par le logiciel Soundmetrics pour réduire le temps de dépouillement.
-Le traitement (CSOT) retire les éléments stables de l'image (échos constants) et ne retient que des
-poissons, des objets, voire rien en période de fort débit et forte turbidité. Ce
-processus permet de réduire la taille des fichiers et de limiter le temps de dépouillement, mais il dépend aussi des conditions. Le passage d'un banc de mulets,
-par exemple, pourra conduire à garder l'ensemble du fichier. 
-Les seuils de traitement appliqués sont identiques aux années précédentes, 2.8 dB en volet et 2.5 dB en vanne.
-Les fichiers qui contenaient des anguilles douteuses (notées 1 sur une échelle de 1 à 5) ont été relus par les deux lecteurs pour validation. 
-La présence de mulets en dévalaison ou de nombreux alevins est notée sur une échelle de 0 à 5, 
-depuis le niveau zéro (pas d'alevins ou de mulets) à 5 (gêne maximale).
+\ref{vueaeriennebarrage}) à intervalles réguliers et rapatriés au siège de l'EPTB Vilaine.
+
+Les fichiers didson sont traités par le logiciel V5.27.48 (Soundmetrics) 
+pour réduire le temps de dépouillement. Le traitement (CSOT) retire les éléments
+stables de l'image (échos constants) et ne retient que des poissons, des objets, 
+voire rien en période de fort débit et forte turbidité. Ce processus permet de 
+réduire la taille des fichiers et de limiter le temps de dépouillement, mais il 
+dépend aussi des conditions. Le passage d'un banc de mulets, par exemple, pourra
+conduire à garder l'ensemble du fichier. Les seuils de traitement appliqués sont
+identiques aux années précédentes, 2.8 dB en volet et 2.5 dB en vanne.
+
+Les fichiers aris sont traités par le logiciel ARISFish V2.8.0 (Soundmetrics).
+Pour la première saison avec cet appareil, nous avons appris à nous servir du
+nouveau logiciel, dont la prise en main est assez rapide ; et avec une meilleure
+qualité d'image que sur le didson, la distinction des anguilles est plus simple.
+Nous avons effectués des dépouillements de fichiers complets, et d'autres grâce
+au mode echogram qui est plus efficace que sur le didson (Figure
+\ref{arisfish}). L'echogram est une représentation visuelle compressée de tout 
+le fichier vidéo, où chaque pixel le long de l'axe horizontal représente une
+seule image, et l'axe vertical représente la distance. Pour chaque image, tous 
+les faisceaux du aris sont condensés en un seul. Le traitement par CSOT, plus
+complexe que celui du didson, est en cours de réglage pour le aris.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{any/arisfish.png}
+\caption[ARISFish : fenêtres du logiciel de dépouillement]{Logiciel ARISFish,
+avec en haut l'echogram du fichier complet, à gauche le zoom sur le rectangle rouge, à droite
+le cône de détection du aris.}
+\label{arisfish}
+\end{figure}
+
+Pour les 2 sonars, les fichiers qui contenaient des anguilles douteuses (notées
+1 sur une échelle de 1 à 5) ont été relus par les deux lecteurs pour validation. 
+La présence de mulets en dévalaison ou de nombreux alevins est notée sur une
+échelle de 0 à 5, depuis le niveau zéro (pas d'alevins ou de mulets) à 5 (gêne maximale).
 
 Trois type de nage sont notés : 
 \begin{itemize}
@@ -2250,7 +2309,8 @@ Trois type de nage sont notés :
 final il est difficile de savoir si elle est passée ou pas, ce type de
 comportement se produit en général à l'ouverture des vannes.
 \end{itemize}
-Par rapport à la lecture du didson, les opérateurs renseignent également
+
+Par rapport à la lecture du aris, les opérateurs renseignent également
 l'entrée et la sortie des anguilles du champ. La zone d'écho du sonar se
 présente comme un cône (Figure \ref{fig_anguilles}). Cette image rassemble en
 deux dimensions les échos enregistrés à plusieurs hauteurs, il n'est donc pas
@@ -2277,6 +2337,8 @@ Les données sont récupérées depuis la base de données PostgreSQL à l'aide
 d'outils RODBC et DBI
 \citep{conway_RPostgreSQLInterfacePostgreSQL_2021, wickham_2022}.
 
+
+\TODO{COMMENT ABORDER LE CHANGEMENT DE DISTANCE ?}
 Les suivis concernent quatre classes de tailles d'anguilles ($\tau$ formule \ref{eq_tau}) dont les probabilités de détection par le didson ne sont pas
 équivalentes en fonction des distances ($\delta$, formule \ref{eq_delta}, Figures
 \ref{didsonsurface} \ref{didsonD1}).
@@ -2444,11 +2506,11 @@ correspond à l'efficacité moyenne pondérée, calculée comme suit :
 \label{eq_efficacite32}
 \bar{E_k}=\frac{\sum_{\tau \delta}N'_{o4}(\tau,\delta,k) }{\sum_{\tau \delta}N_{o4}(\tau,\delta,k)}
 \end{equation} 
-Le rotateur n'a pas été utilisé en 2018--2019. Les autres années, le calcul
-des effectifs à chaque pas de temps était finalement pondéré d'un facteur lié au
-temps d'enregistrement réduit par le fonctionnement du rotateur lorsqu'il se
-repositionnait. Les enregistrements de chaque heure H étaient alors sur les
-périodes $\text{H:00:00}$ $\Rightarrow$ $\text{H:29:00}$ et $\text{H:30:00}$ $\Rightarrow$ $\text{H:59:00}$. 
+Pour les saisons où le rotateur était utilisé, le calcul des effectifs à chaque
+pas de temps était finalement pondéré d'un facteur lié au temps d'enregistrement
+réduit par le fonctionnement du rotateur lorsqu'il se repositionnait. Les 
+enregistrements de chaque heure H étaient alors sur les périodes 
+$\text{H:00:00}$ $\Rightarrow$ $\text{H:29:00}$ et $\text{H:30:00}$ $\Rightarrow$ $\text{H:59:00}$. 
 Sur les périodes correspondant à un échantillonnage en alternance, les effectifs
 étaient donc amputés d'un facteur $\rho(k)$. Pour l'ensemble de la saison, en
 l'absence de fonctionnement du rotateur, on a $\rho(k)$= 1.
@@ -2465,29 +2527,27 @@ N'_{o4}(t,k)=& N_{o4}(t,k) \times \bar{E(k)} \times \rho(k)
         \centering
         \begin{subfigure}{0.2\textwidth}
                 \centering
-                \includegraphics{anguille_114}
-                \caption{Anguille de 114 cm.}
+                \includegraphics{any/eel112cm}
+                \caption{Anguille de 112 cm.}
        \end{subfigure}%         
        \quad
         \begin{subfigure}{0.2\textwidth}
                 \centering
-                \includegraphics{anguille_detail}
-                \caption{Détail anguille 83 cm.}
+                \includegraphics{any/eelzoom}
+                \caption{Détail anguille 71 cm.}
        \end{subfigure}%         
        \quad
       \begin{subfigure}{0.4\textwidth}
                 \centering
-                \includegraphics{anguilles}
-                \caption{Deux anguilles}
+                \includegraphics{any/eelx2}
+                \caption{Deux anguilles mâles.}
                 \label{ang0}
         \end{subfigure}%    
-        \caption[Anguilles.]{Anguilles en dévalaison filmées par le didson.}
+        \caption[Anguilles.]{Anguilles en dévalaison filmées par le aris.}
        \label{fig_anguilles}
 \end{figure}
 
 \subsubsection{Migration sur l'ensemble de la vanne}
-
-
 
 Lors des écoulements par le fond, en vanne, l'analyse de la répartition
 verticale des anguilles a montré qu'il semblait y avoir une présence des
@@ -2699,7 +2759,7 @@ png(file=str_c(imgwdy,"debitturbidite.png"),width = 8, height = 8, units = 'in',
 plotdebitturbidite(ylim= 1600, ytop= 1500, d3ej=d3ej, d3edj=d3edj)
 dev.off()
 @
-
+\TODO{MAJ}
 Après quelques ouvertures en surface (volets) en septembre, un premier pic de
 crue précoce à \SI{260}{\cubic\metre\per\second} est observé dès octobre. Puis
 des pics de débit à \SI{700}{\cubic\metre\per\second},
@@ -2942,7 +3002,7 @@ la présence d'alevins et de la présence de mulets. Les présences gênantes
 d'alevins et de mulets peuvent exister en début de saison en octobre et novembre, 
 sans toutefois constituer un facteur limitant pour le comptage. Ils
 disparaissent en hiver avant de réapparaitre en mars (Figures \ref{mulet},
-\ref{mulet2}, \ref{al}).
+\ref{mulet2}, \ref{al}, \ref{muletbanc}).
 
 
 \begin{figure}[htbp]
@@ -2964,15 +3024,15 @@ disparaissent en hiver avant de réapparaitre en mars (Figures \ref{mulet},
 \end{figure}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.4\textwidth]{alevin}
-  \caption[Bancs d'alevins]{Banc d'alevins le 24 avril 2015.}
+  \includegraphics[width=0.4\textwidth]{any/alevinsbanc}
+  \caption[Bancs d'alevins]{Banc d'alevins, le 2 décembre 2025.}
   \label{al}
 \end{figure}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.4\textwidth]{alevin2}
-  \caption[Banc d'alevins]{Banc d'alevins le 26 avril 2015.}
-  \label{al2}
+  \includegraphics[width=0.4\textwidth]{any/muletbanc}
+  \caption[Banc de mulets]{Banc de mulets, le 26 novembre 2025.}
+  \label{muletbanc}
 \end{figure}
 
 Les mulets sont plus gênants que les alevins, avec une
@@ -2999,25 +3059,28 @@ en général concentrée en début et fin de nuit.
 \end{figure}
 
 \subsubsection{Problèmes dans le suivi}
-\label{parqualite}
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{flash}
-  \caption[Interférence du didson]{Flash du didson.}
-  \label{flash}
-\end{figure}
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{echo_surface}
-  \caption[Echo à la surface]{Echo du didson à la surface.}
-  \label{echo}
-\end{figure}
+
+%\label{parqualite}
+%\begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=0.4\textwidth]{flash}
+%  \caption[Interférence du didson]{Flash du didson.}
+%  \label{flash}
+%\end{figure}
+%\begin{figure}[htbp]
+%  \centering
+%  \includegraphics[width=0.4\textwidth]{echo_surface}
+%  \caption[Echo à la surface]{Echo du didson à la surface.}
+%  \label{echo}
+%\end{figure}
 
 L'ensemble des problèmes techniques est résumé sur les Figures
 \ref{debitturbidite}, \ref{fig_horairespb} pour le détail par 30 minutes, et \ref{fig_effectif_pb} pour le graphique saisonnier.
 
 \input{../table/2026/tabfls.tex}
 \input{../table/2026/tabflsall.tex}
+
+
 \subsubsection{Positionnement du didson}
 <<positionnement, echo=FALSE, eval=FALSE, results=hide>>=
 # pour extrapoler d3ej$ex>1
@@ -6690,8 +6753,8 @@ L'examen des  réponses des variables montre :
   \item une augmentation des effectifs de migration avec le débit (Figure~\ref{rf_predict}),
 
   \item une augmentation puis une diminution des effectifs lorsque le débit cumulé
-  depuis le début de la saison excède \SI{3000}{\meter\cubed}, soit environ
-  30 jours de petite crue,
+  depuis le début de la saison excède \SI{3000}{\meter\cubed} \TODO{300
+  M.m3 non ?}, soit environ 30 jours de petite crue,
 
   \item une augmentation des effectifs avec la turbidité entre 0 et
   \SI{40}{NTU}, suivie d'une stabilisation au-delà,
@@ -7526,17 +7589,81 @@ permières saisons de suivi. * Hors problèmes de concentrateur.}
 \clearpage % termine la page et met tous les floats non terminés ici
 \twocolumn
 
+
+\section*{Rapports précédents}
+
+Versions précédentes des rapports annuels %(table \ref{table_references}).
+\begin{table}[htbp]
+\centering
+\caption{Rapports précédents concernant le suivi de la dévalaison de l'anguille
+argentée sur la Vilaine.}
+\begin{tabular}{lp{7cm}}
+\toprule
+Année & Rapport \\
+\midrule
+2024 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQAKmfk9WPYcRI2MH-dUtiDMAdg9Q87C6MuT60yi5ny6jog?e=eRxhFv}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2024-2025}\\
+2023 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQCRS3VnooZ_RLwaZNuaYb1EAcbUG-kl8F_tG_i1wI1I3cU?e=wcwOrb}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2023-2024}\\
+2022 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQDgiOjHNVaHR6tN3P7BP3rBAcE0iZBLfO3rLESY3L1aL_E?e=XsB945}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2022-2023}\\
+2021 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQDFOG18JOldQKTibSuG5CIxAQIM7n2dsRugS9v1MP4RKDc?e=RgnoyF}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2021-2022}\\
+2020 & 
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQBHIv29pTPkSZHriNTOYeehAf5uZf1FNOc7uqxvhV0-sx8?e=Lr5ttR}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2020-2021}\\
+2019 & 
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQCCCdGJBNr2Q48A5N9eSKoBAeIRoh-8wRTaB7-QB649waI?e=1IF8HL}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2019-2020}\\
+2018 & 
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQDPnhxxDF5LRaEyNMXhRT-IAX7ChzRL5FezDemkVXmwEUI?e=qex57j}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2018-2019}\\
+2017 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQAQQyhMZPUIQIb3bTHCF3-nAf2N6R6FuDFRrPQ5CDuZ9Xs?e=BYBVoF}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2017-2018}\\
+2016 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQCSJxZz2SbUSrWcYfDDNvFjAZBHAouHQLbw1bbbI8RRI7Y?e=tch3mX}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2016-2017}\\
+2015 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQAVHIuKREBhRoWGS3pd55GvAeSrmeW1dcXAlnX_pZERwH8?e=MNmtIM}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2015-2016}\\
+2014 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQAqcCCK0UeMS7TZCRG0kEmfAesyXgeVufdWh1yOfQz7t3w?e=YWQCDE}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2014-2015}\\
+2013 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQCCbFkXqsRNRYpaHL-XcXBIASRgt2FJz9PX8-6ENwXszq0?e=1jc3yc}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2013-2014}\\
+2012 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQBrlWU2q4xIR4-iuiNotnosAQVZIKhP-gPEDp91GvT3Md4?e=PFekyF}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson, 2012-2013}\\
+2012 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQD434Q-MfuiS6_ee4VAb-XZAf6xl_XtAEWEEz00tJFxUhs?e=qjmIPi}{Suivi
+de la dévalaison de l'anguille argentée sur la Vilaine à l'aide d'un Didson,
+2012. Mise en place}\\
+2010 &
+\href{https://eptbvilaine56.sharepoint.com/:b:/g/extranet/IQA5qc433aVESrCK_CRRNN1bAW3oiUcGGdqW3uE2upQ3IY4?e=HKVfqm}{Etude 
+de faisabilité d’une estimation de la production d’anguilles argentées du bassin versant de la Vilaine. Hiver 2009–2010.}\\
+%
+\bottomrule
+\end{tabular}
+%\label{table_references}
+\end{table}
+
+
 \printbibliography
 
 \nul
 \vfill
 \section*{Remerciements}
 Les principaux remerciements vont au personnel
-d'exploitation du barrage d'Arzal : Laurent Philippot, Thierry
-Besnard, Johann Dalhem, Alban Leguen et Cyril Faucon, pour leur
-aide au quotidien.
-Cette étude a été financée par l'Agence de l'eau Loire
-Bretagne et la Région Bretagne.
+d'exploitation du barrage d'Arzal : Laurent Philippot, Johann Dalhem, Alban Leguen, Cyril Faucon 
+et Clément Guillemot, pour leur aide au quotidien.
+Cette étude a été financée par l'Union Européenne et l'Agence de l'eau Loire
+Bretagne.
 
 
 \begin{center}

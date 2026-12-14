@@ -137,6 +137,6 @@ table/
 *.toc
 *.aux
 *.synctex(busy)
-
+*.synctex
 
 
