@@ -12,7 +12,7 @@ RESTER CLIQUE POUR N'ENVOYER QU'UNE COMMANDE
 STOP ERROR IF ALL LAUNCHED YOU DONT WANT TO DO THAT
 
 
-
+SET SEARCH_PATH TO did, public;
 
 
 --SELECT * FROM t_didsonfiles_dsf;
@@ -25,26 +25,27 @@ NETTOYAGE SI BUG DANS IMPORT FICHIER DSF
 DELETE FROM did.t_poissonfile_psf WHERE psf_drr_id in 
 (SELECT drr_id FROM t_didsonreadresult_drr
 	WHERE drr_dsf_id in (SELECT dsf_id FROM t_didsonfiles_dsf where
-			dsf_season='2024-2025')
+			dsf_season='2025-2026')
 	);
 
 DELETE  FROM t_didsonreadresult_drr
 	WHERE drr_dsf_id in (SELECT dsf_id FROM t_didsonfiles_dsf where
-			dsf_season='2024-2025');
+			dsf_season='2025-2026');
 	
 DELETE  FROM t_didsonread_dsr
 	WHERE dsr_dsf_id in (SELECT dsf_id FROM t_didsonfiles_dsf where
-      dsf_season='2024-2025'); 
+      dsf_season='2025-2026'); --1264
       
 DELETE  FROM t_didsonfiles_dsf
 	where
-      dsf_season='2024-2025';
+      dsf_season='2025-2026'; --8683
+      
+      
+      
 */
 
 
-SELECT FROM temp_dsr
-  WHERE dsr_dsf_id NOT IN  (SELECT dsf_id FROM t_didsonfiles_dsf where
-      dsf_season='2024-2025');
+
 
 
 
@@ -83,7 +84,7 @@ UPDATE did.t_didsonfiletemp_dsft SET dsft_filename='2019-01-26_040000_HF' WHERE 
 COMMIT; 
 */
 SELECT * FROM did.t_didsonfiletemp_dsft; -- doit renvoyer les lignes avec l'année en cours (ou les lignes supplémentaires à ajouter)
-
+SELECT * FROM did.t_didsonfiletemp_dsft;
 /* corrections 2016
 SELECT * FROM t_didsonfiles_dsf WHERE dsf_season='2015-2016' ORDER BY dsf_timeinit ;
 SELECT dsf_incl,dsf_depth FROM t_didsonfiles_dsf  WHERE dsf_timeinit>'2016-04-27 16:00:00';
@@ -189,7 +190,10 @@ UPDATE did.t_didsonfiles_dsf SET dsf_season='2021-2022' WHERE  dsf_timeinit>='20
 UPDATE did.t_didsonfiles_dsf SET dsf_season='2022-2023' WHERE  dsf_timeinit>='2022-09-01 00:00:00' AND dsf_timeinit<='2023-05-02 00:00:00'; --8367
 UPDATE did.t_didsonfiles_dsf SET dsf_season='2023-2024' WHERE  dsf_timeinit>='2023-09-01 00:00:00' AND dsf_timeinit<='2024-05-02 00:00:00'; --9469
 UPDATE did.t_didsonfiles_dsf SET dsf_season='2024-2025' WHERE  dsf_timeinit>='2024-09-01 00:00:00' AND dsf_timeinit<='2025-05-02 00:00:00'; --9889
-UPDATE did.t_didsonfiles_dsf SET dsf_mois =EXTRACT(month FROM dsf_timeinit);--109909  Insertion des données des tables temporaires 
+UPDATE did.t_didsonfiles_dsf SET dsf_season='2025-2026' WHERE  dsf_timeinit>='2025-09-01 00:00:00' AND dsf_timeinit<='2026-05-02 00:00:00'; --8683
+UPDATE did.t_didsonfiles_dsf SET dsf_sonar='Aris' WHERE  dsf_season='2025-2026'; -- On a mise le didson mais il n'a pas marché et il n'y a pas eu de lectures
+
+UPDATE did.t_didsonfiles_dsf SET dsf_mois =EXTRACT(month FROM dsf_timeinit);--128488  Insertion des données des tables temporaires 
 -- verif qu'elles sont déjà dedans (avant DELETE)
 
 
