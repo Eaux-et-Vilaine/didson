@@ -21,10 +21,12 @@ load_library("stringr")
 load_library("safer")
 load_library("getPass")
 load_library("pool")
+load_library("dplyr")
+load_library("reshape2")
 library(SIVA)
 
-CY <- 2025
-label <- 2025# season is CY-1 - CY
+CY <- 2026
+label <- 2026# season is CY-1 - CY
 # adaptation : le script n'est pas lancer avec les params passés par le Rmarkdown
 params <-list()
 params$work_with_db <- TRUE
@@ -135,8 +137,9 @@ debit_barrage <-
         fin = as.POSIXct(strptime(str_c(CY,"-05-01 00:00:00"),format="%Y-%m-%d %H:%M:%S")),
         con=poolsiva)
 poolClose(poolsiva)
+save(debit_barrage, file=file.path(datawdy,"debit_barrage.Rdata"))
 if (!params$work_with_db){
-  load(file=str_c("C:/temp/debit_barrage.Rdata"))
+  load(file=file.path(datawdy,"debit_barrage.Rdata"))
 }
 debit_barrage <- traitement_siva(debit_barrage)
 
@@ -258,15 +261,15 @@ dat$p[!is.na(dat$niveauvilaine)]<-predict(lo)
 
 # en rouge variation de plus de 25 cm en 10 min
 
-png(file=str_c(imgwdy,"niveauvilaine",label,".png"),width=600,height=480)
-ggplot(dat)+
-    geom_point(aes(x=horodate,y=niveauvilaineb),col=rouille)+
-    geom_point(aes(x=horodate,y=niveauvilaineb),col="red", data =subset(dat,abs(dat$diffniveauvilaine)>0.25))+
-    scale_colour_manual("modif",values=c(rouille,grisbleu))+
-    geom_line(aes(x=horodate,y=p),col="white")+
-    xlab("date")+
-    ylab("Niveau Vilaine passe (m) NGF")+
-    theme_bw()
+png(filename = str_c(imgwdy, "niveauvilaine", label, ".png"), width = 600, height = 480)
+ggplot(dat) +
+  geom_point(aes(x = horodate, y = niveauvilaineb), col = rouille) +
+  geom_point(aes(x = horodate, y = niveauvilaineb), col = "red", data = subset(dat, abs(dat$diffniveauvilaine) > 0.25)) +
+  scale_colour_manual("modif", values = c(rouille, grisbleu)) +
+  geom_line(aes(x = horodate, y = p), col = "white") +
+  xlab("date") +
+  ylab("Niveau Vilaine passe (m) NGF") +
+  theme_bw()
 dev.off()
 
 
@@ -422,13 +425,13 @@ Q12345$Qvanne  <- rowSums(Q12345[, c(
             "qvanne5")]) * 600
     
     
-Qj <- debit_journalier(debit_barrage=dat, type = "recalcule")
-Q2j <- debit_journalier(debit_barrage=dat, type = "barrage_volume")
-Q3j <- debit_journalier(debit_barrage=dat, type = "barrage_debit")
+Qj <- debit_journalier(debit_barrage = dat, type = "recalcule")
+Q2j <- debit_journalier(debit_barrage = dat, type = "barrage_volume")
+Q3j <- debit_journalier(debit_barrage = dat, type = "barrage_debit")
 
 stopifnot(nrow(Qj) == nrow(Q2j))
 stopifnot(nrow(Q2j) == nrow(Q3j))
-QV <- bind_cols(Qj, Q2j %>% select(-date), Q3j %>% select(-date))   
+QV <- dplyr::bind_cols(Qj, Q2j %>% select(-date), Q3j %>% select(-date))   
 
 mQ <-
     reshape2::melt(
@@ -526,11 +529,12 @@ TABS <- structure( values, .Dim = as.integer(dims), .Dimnames = structure( list(
 PROPORTIONS <- structure( c(proportions), .Dim = as.integer(dims), .Dimnames = structure( list(rowvarcat,columnvarcat ),
         .Names = c(names) ) , class = "table") 
 
-TABSPROPORTIONS <- structure( c(paste(proportions,"%","\n", "(",values,")",sep="")), .Dim = as.integer(dims), .Dimnames = structure( list(rowvarcat,columnvarcat ),
-        .Names = c(names) ) , class = "table") 
-png(file=str_c(imgwdy,"conditions_vannes",label,".png"),width=600,height=480)
-mosaic(TABS, pop=FALSE,main="Conditions debit",direction=c("v","h"))
-labeling_cells(text=TABSPROPORTIONS , clip=FALSE)(TABS )
+TABSPROPORTIONS <- structure(c(paste(proportions, "%", "\n", "(", values, ")", sep = "")), .Dim = as.integer(dims), .Dimnames = structure(list(rowvarcat, columnvarcat),
+  .Names = c(names)
+), class = "table")
+png(filename = str_c(imgwdy, "conditions_vannes", label, ".png"), width = 600, height = 480)
+vcd::mosaic(TABS, pop = FALSE, main = "Conditions debit", direction = c("v", "h"))
+labeling_cells(text = TABSPROPORTIONS, clip = FALSE)(TABS)
 dev.off()
 
 
@@ -538,40 +542,43 @@ dev.off()
 #############
 #Débits des volets
 ############
-
-mQvo<-Q12345[, c("horodate",
-            "qvolet1",
-            "qvolet2",
-            "qvolet3",
-            "qvolet4",
-            "qvolet5")] %>%
-    melt(id.vars="horodate",value.name="Qvolet",variable.name ="volet")
-mQvo$volet<-as.character(mQvo$volet)
-mQvo$volet<-gsub("Qvolet","",mQvo$volet)
-mQvo$Qvolet[mQvo$Qvolet==0]<-NA
+mQvo <- Q12345[, c(
+  "horodate",
+  "qvolet1",
+  "qvolet2",
+  "qvolet3",
+  "qvolet4",
+  "qvolet5"
+)] %>%
+  melt(id.vars = "horodate", value.name = "Qvolet", variable.name = "volet")
+mQvo$volet <- as.character(mQvo$volet)
+mQvo$volet <- gsub("Qvolet", "", mQvo$volet)
+mQvo$Qvolet[mQvo$Qvolet == 0] <- NA
 
 Q12345$Qvolet <- rowSums(Q12345[, c(
-            "qvolet1",
-            "qvolet2",
-            "qvolet3",
-            "qvolet4",
-            "qvolet5")]) * 600
+  "qvolet1",
+  "qvolet2",
+  "qvolet3",
+  "qvolet4",
+  "qvolet5"
+)]) * 600
 
-png(file=str_c(imgwdy,"debitvolet",label,".png"),width=600,height=480)
-ggplot(mQvo,aes(x=horodate,y=Qvolet,colour=Qvolet))+geom_point(size=1.5)+theme_bw()+
-    scale_colour_gradient( low="yellow",high="red")+
-    facet_wrap(~volet)+
-    theme(
-        panel.background = element_rect(fill = "white"),
-        panel.grid.minor = element_line(linetype = "dotted"),
-        legend.position = "none",
-        strip.background =element_rect(fill=grisbleu),
-        strip.text=element_text(colour="white")
-    )+
-    ylab(expression(paste(italic("Debit volet "),(m^3*s^-1))))+
-    xlab("Mois")
+png(file = str_c(imgwdy, "debitvolet", label, ".png"), width = 600, height = 480)
+ggplot(mQvo, aes(x = horodate, y = Qvolet, colour = Qvolet)) +
+  geom_point(size = 1.5) +
+  theme_bw() +
+  scale_colour_gradient(low = "yellow", high = "red") +
+  facet_wrap(~volet) +
+  theme(
+    panel.background = element_rect(fill = "white"),
+    panel.grid.minor = element_line(linetype = "dotted"),
+    legend.position = "none",
+    strip.background = element_rect(fill = grisbleu),
+    strip.text = element_text(colour = "white")
+  ) +
+  ylab(expression(paste(italic("Debit volet "), (m^3 * s^-1)))) +
+  xlab("Mois")
 dev.off()
-
 
 
 ###################################################################
@@ -593,11 +600,12 @@ dev.off()
 
 tur <- read.csv2(paste0("../data/",CY,"/tur.csv"), dec =".")
  tur$date <- strptime(tur$date, format = "%d/%m/%Y")
+ tur <- tur[!is.na(tur$date),] 
  # VERIFIER CETTE CORRECTION POUR 8 Valeurs l'année prochaine !!!
- tur$turbidite[tur$turbidite == -8] <- 4.5
+ tur$turbidite[is.na(tur$turbidite)] <- 4.5
  plot(tur$date, tur$turbidite)
 # 
- debitjour=left_join(QV,tur)
+ debitjour <- left_join(QV,tur)
 
 
 
@@ -606,7 +614,7 @@ tur <- read.csv2(paste0("../data/",CY,"/tur.csv"), dec =".")
 # dbWriteTable(pooldidson, DBI::Id(schema= "did", table = "debitjour21102021"), debitjour[debitjour$date=='2021-10-21',])
 
 dbExecute(pooldidson,  "drop table if exists did.debitjour")
-dbWriteTable(pooldidson, DBI::Id(schema= "did", table = "debitjour"), debitjour)
+dbWriteTable(pooldidson, DBI::Id(schema = "did", table = "debitjour"), debitjour)
 
 
 Q12345$Qpasse <- Q12345$tot_vol_passe/600 #env_debitpasse
@@ -724,7 +732,7 @@ colnames(t_env_env_temp) <- c(
   "env_qvolet4",
   "env_qvolet5")
 head(t_env_env_temp$env_time) # "2024-09-01 00:00:00 CEST" OK
-dbAppendTable(pooldidson,DBI::Id(schema="did",table="t_env_env_temp"),t_env_env_temp) 
+dbAppendTable(pooldidson,DBI::Id(schema="did",table="t_env_env_temp"),t_env_env_temp) --30377
         
 #t_env_env_21102021 <- t_env_env_temp[strftime(t_env_env_temp$env_time, "%Y-%m-%d")=="2021-10-21",]
 # dbWriteTable(pooldidson,DBI::Id(schema="did",table="t_env_env_21102021"),t_env_env_21102021, overwrite=TRUE) 
@@ -736,7 +744,7 @@ dbAppendTable(pooldidson,DBI::Id(schema="did",table="t_env_env_temp"),t_env_env_
 
 
 #####################################################
-# integration données barrage dans la table archive
+# integration données barrage dans la table archive (pas fait en 2026)
 #####################################################
 
 
@@ -754,6 +762,7 @@ Qi_insert$HoroDate<-sQuote(strftime(Qi_insert$HoroDate,format="%Y-%m-%d %H:%M:%S
 Qi_insert$Valeur<-round(Qi_insert$Valeur,3)
 
 dbWriteTable(poolsiva, "archive_IAV.temp_calc_barrage_debit",Qi_insert, row.names = FALSE, append =TRUE)
+# does not work.... 2026
 dbExecute(poolsiva, "INSERT INTO archive_iav.calc_barrage_debit SELECT * FROM archive_IAV.temp_calc_barrage_debit;")
 dbExecute(poolsiva, "SELECT * FROM archive_IAV.temp_calc_barrage_debit")
 dbExecute(poolsiva, "DROP TABLE IF EXISTS archive_IAV.temp_calc_barrage_debit;")

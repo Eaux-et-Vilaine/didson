@@ -661,3 +661,58 @@ UPDATE did.t_didsonread_dsr
   WHERE dsr_id=3934;
 
 
+SELECT
+    pid,
+    relid::regclass AS table_name,
+    index_relid::regclass AS index_name,
+    command,
+    phase,
+    blocks_done,
+    blocks_total,
+    ROUND(
+        100.0 * blocks_done / NULLIF(blocks_total, 0),
+        2
+    ) AS progress_pct
+FROM pg_stat_progress_create_index;
+
+
+SELECT
+    pid,
+    now() - query_start AS duration,
+    wait_event_type,
+    wait_event,
+    pg_blocking_pids(pid) AS blocking_pids,
+    query
+FROM pg_stat_activity
+WHERE query ILIKE '%REINDEX%'
+  AND state = 'active';
+
+
+SELECT pg_cancel_backend(1360737);
+
+
+
+
+SELECT
+    n.nspname AS schema_name,
+    c.relname AS index_name,
+    i.indisvalid,
+    i.indisready,
+    i.indislive,
+    pg_get_indexdef(c.oid) AS index_definition
+FROM pg_index i
+JOIN pg_class c ON c.oid = i.indexrelid
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'did'
+  AND c.relname = 'c_uk_dsf_filename_ccnew';
+
+
+SELECT * FROM did.t_poissonfile_psf as tpp WHERE psf_drr_id= 'FCe_2025-11-13_190000_ID_gerard'
+
+SELECT * FROM did.t_poissonfile_psf as tpp WHERE tpp.psf_l_cm >120 AND psf_species = '2038'
+SELECT DISTINCT psf_species FROM did.t_poissonfile_psf
+
+--une anguille de 138 => Silure
+UPDATE did.t_poissonfile_psf
+  SET psf_species='2238'
+  WHERE psf_id=81710;

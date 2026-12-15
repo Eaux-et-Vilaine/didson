@@ -281,7 +281,7 @@ delete from did.t_env_env where env_time>=(SELECT min(env_time) from did.t_env_e
 
 
 SELECT * from did.t_env_env ORDER BY env_time;
---insert into did.t_env_env SELECT * from did.t_env_env_temp;--34702
+--insert into did.t_env_env SELECT * from did.t_env_env_temp;--483633
 
 insert into did.t_env_env(env_time,
 env_volet1,
@@ -371,7 +371,8 @@ env_qvolet5
    --33578 2022
   --34244 2023
   --32965 2024
- --33578
+ --33578 2025
+  -- 30377 2026
  
  /*
   * SELECT  env_qvolet4, env_volet4 from did.t_env_env where env_time='2013-11-08 00:30:00'
@@ -412,6 +413,7 @@ WHERE date > (SELECT max(enj_date) FROM did.t_envjour_enj);
 --243 (2022-2023)
 --234 (2023-2024)
 --238 (2024-2025)
+--224 (2025-2026)
 
 --SELECT max(enj_date) from did.t_envjour_enj 
 --SELECT * from did.t_envjour_enj WHERE enj_date>='2018-01-01' AND enj_date <'2020-01-01' ORDER BY enj_date;
@@ -504,12 +506,11 @@ env_qvolet2,
 env_qvolet3,
 env_qvolet4,
 env_qvolet5
-
 from  did.t_env_env) sub
 group by round_time
 order by round_time;
 
-
+--SELECT count(*) FROM did.v_env; --171909
 
 DROP VIEW if exists did.v_fctvanne4 CASCADE;
 CREATE VIEW did.v_fctvanne4 as
@@ -522,6 +523,7 @@ from  did.t_env_env) sub
 group by round_time
 order by round_time;
 
+SELECT count(*) FROM did.v_fctvanne4; --171909
 
 DROP VIEW if exists did.v_fctvanne1235;
 CREATE VIEW did.v_fctvanne1235 as
@@ -548,6 +550,7 @@ from  did.t_env_env) sub
 group by round_time
 order by round_time;
 
+SELECT count(*) FROM did.v_fctvanne1235; --171909
 
 /*alter table did.t_didsonread_dsr add ;
 SELECT * from did.t_didsonread_dsr where dsr_dsf_id=696;
@@ -576,6 +579,8 @@ AS ct(dsf_id_csot text,  dsf_filename character varying(30),dsf_timeinit timesta
 ) AS crosst
 ORDER BY dsf_timeinit);
 
+--SELECT count(*) FROM did.v_lecture; --40526
+
 /*
 
 Vue didsonlectures
@@ -586,10 +591,12 @@ Vue didsonlectures
 DROP VIEW if exists v_didsonlectures;
 CREATE VIEW v_didsonlectures as 
 SELECT v_lecture.*,debitvilaine30,volbarrage30, volet4,vanne4,fct1.*,hvanne4 from did.v_lecture 
-full outer join did.v_env on round_time=date_trunc(dsf_timeinit,'minute')
+full outer join did.v_env on round_time=date_trunc('minute', dsf_timeinit)
 full outer join did.v_fctvanne4 fct on fct.round_time=v_env.round_time
 full outer join did.v_fctvanne1235 fct1 on fct1.round_time=v_env.round_time
 order by dsf_timeinit, round_time;
+
+-- SELECT count(*) FROM v_didsonlectures; -- 175994
 
 DROP VIEW if exists did.v_ddd cascade;
 CREATE VIEW did.v_ddd as (
@@ -608,16 +615,18 @@ FROM  did.t_didsonfiles_dsf  dsf
         left join did.t_didsonreadresult_drr drr on   drr_dsr_id=dsr_id
         where dsr_csotismin or dsr_csotismin is null);    
 
+-- SELECT COUNT(*) FROM did.v_ddd; --128479
 
 
-
-		
+/*		
 DROP VIEW if exists did.v_fish;
 CREATE VIEW did.v_fish as SELECT * from did.t_didsonfiles_dsf 
 join did.t_didsonread_dsr on dsr_dsf_id=dsf_id
 join did.t_fishsequence_fsq on fsq_dsr_id=dsr_id;		
 
+-- SELECT COUNT(*) FROM did.v_fish; --48
 
+*/
 -- vue avec les lamproies
 
 DROP VIEW if exists did.v_dddpall CASCADE;
@@ -626,7 +635,7 @@ SELECT dsf_id,
 did.round_time_30(dsf_timeinit) AS dsf_timeinit,
 did.round_time_30(dsf_timeend) AS dsf_timeend,
 dsf_position, dsf_incl, dsf_distancestart, dsf_depth, dsf_fls_id, dsf_readok, dsf_filename,
-dsf_season, dsf_mois, dsf_periode, dsr_id, dsr_dsf_id, dsr_readinit, dsr_readend, dsr_reader,
+dsf_season, dsf_mois, dsf_periode, dsf_sonar, dsr_id, dsr_dsf_id, dsr_readinit, dsr_readend, dsr_reader,
 dsr_eelplus, dsr_eelminus, dsr_csotdb, dsr_complete, dsr_muletscore, dsr_fryscore, dsr_comment, 
 dsr_csotismin, dsr_pertefichiertxt, drr_filename, drr_path, drr_date, drr_start, drr_end, 
 drr_upstreammotion, drr_countfilename, drr_editorid, drr_intensity_db, drr_threshold_db, 
@@ -640,12 +649,16 @@ psf_pan, psf_tilt, psf_roll, psf_species, psf_motion, psf_move, psf_q, psf_n, ps
         left join  did.t_didsonread_dsr dsr on dsr_dsf_id=dsf_id
         left join did.t_didsonreadresult_drr drr on   drr_dsr_id=dsr_id
         left join did.t_poissonfile_psf on psf_drr_id=drr_id
-        and dsr_csotismin or dsr_csotismin is null);
+WHERE dsr_csotismin or dsr_csotismin is null);
+
+-- SELECT COUNT(*) FROM did.v_dddpall; --146491
 
 DROP VIEW if exists did.v_dddp CASCADE;
 CREATE VIEW  did.v_dddp as (
 SELECT * FROM did.v_dddpall
         where psf_species!='2014' AND psf_species!='2238');		
+
+-- SELECT COUNT(*) FROM did.v_dddp; --26608
 
 
 DROP VIEW if exists did.v_dddpeall;
@@ -1098,5 +1111,5 @@ UPDATE did.t_envjour_enj SET deb_qtotalj = debit_moyen_recalcule
   DROP TABLE  did.t_env_env_21102021;
 */
 
-
+GRANT ALL ON TABLE did.t_env_env_temp TO cedric;
 
