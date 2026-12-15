@@ -131,7 +131,7 @@
      pdfauthor={Cédric Briand, Brice Sauvaget, Gérard Eriau},     %dans les
      % informations du document
      pdfsubject={anguille argentée},          %sous Acrobat
-     pdfkeywords={anguille argentée}{migration}{dévalaison}{didson}{Vilaine}
+     pdfkeywords={anguille argentée}{migration}{dévalaison}{didson}{aris}{sonar}{Vilaine}
 }
 
 %------------------------------------------------
@@ -416,7 +416,7 @@ load_library <- function(necessary) {
   }
 }
 load_library("stringr") # text handling
-CY <- 2025
+CY <- 2026
 saison <- str_c((CY - 1), "-", CY)
 debut <- str_c(CY - 1, "-09-01 00:00:00")
 fin <- str_c(CY, "-05-01 00:00:00")
@@ -931,16 +931,18 @@ load(file = str_c(datawdy,"bestg.Rdata")) # the best
 \begin{abstract}
     
 Les dévalaisons d'anguilles argentées ont été suivies pendant 13 ans, à l'aide d'un sonar multifaisceaux (Didson). 
-Cette année, Eaux & Vilaine a fait l'acquisition d'un nouveau sonar (Aris). Des
-problèmes techniques importants, et les problèmes d'acquisition sur l'ancien
-matériel, ont empêché de réaliser correctement la 14ème année de suivi.
+Pour la quartorzième année de suivi, Eaux \& Vilaine a fait l'acquisition d'un
+nouveau sonar (Aris).
+Des problèmes techniques importants sur le nouveau matériel, et les problèmes
+d'acquisition sur l'ancien matériel (perte du signal lors des essais de reconnexion), 
+ont empêché de réaliser correctement le suivi.
 Le sonar (Aris) a été placé au même endroit que le Didson
 sur un rail porteur au niveau du quatrième pertuis de vannes du barrage d'Arzal à la limite de l'estuaire de la Vilaine.
 Sur les 13 années,  \num{\Sexpr{round(vvv$Nprim04all)}} anguilles
 argentées ont été comptées lors des dépouillements. En \Sexpr{saison},
 \num{\Sexpr{round(vvv$Nprim04allCY)}} anguilles ont été comptées. L'efficacité de
 la détection a été calculée en fonction de la taille des anguilles, de la
-position du didson et de la distance au didson. Les effectifs migrants sont
+position du sonar et de la distance au sonar. Les effectifs migrants sont
 calculés en extrapolant à l'ensemble de la vanne le pourcentage de surface de
 suivi par le sonar, puis en utilisant le ratio des débits de la vanne 4 aux
 autres vannes.
@@ -949,19 +951,21 @@ c'est à dire quand le didson est bien positionné par rapport aux écoulements,
 en surface et au fond sur la vanne (N=\num{\Sexpr{vvv$Nprim04.odot}}),  
 ont été extrapolés à l'ensemble des vannes
 (N=\num{\Sexpr{vvv$N.odot}}).
-Lorsque le didson est mal placé, les effectifs sont estimés à partir des densités du jour même 
-(N=\num{\Sexpr{vvv$N.oplus}}). Un modèle calé sur l'ensemble des journées de
+Lorsque le sonar est mal placé, les effectifs sont estimés à partir des densités
+du jour même (N=\num{\Sexpr{vvv$N.oplus}}). Un modèle calé sur l'ensemble des journées de
 suivi estime les effectifs lorsque le didson n'était pas en
 mesure d'apporter une estimation journalière 
 (N=\num{\Sexpr{vvv$N.otimes}}).
 En 2025-2026, l'estimation
 quantitative de la dévalaison sur la Vilaine, sur la période de suivi,
 s'établit à (N=\num{\Sexpr{vvv$N}}) soit \Sexpr{vvv$total_weight} tonnes, mais
-le suivi des crues principales a été perdu. Les tendances interannuelles de
-cette migration sont détaillées dans le rapport et montrent globalement une tendance à la baisse.
+le suivi des crues principales a été perdu et cette valeur est à considérer
+avec circonspection. Les valeurs d'efficacité de la détection calculées en début
+de saison montrent une amélioration des détection par rapport au didson. Les
+tendances interannuelles de cette migration sont détaillées dans le rapport et montrent globalement une tendance à la baisse.
   
 Mots clés : anguille argentée \sep migration \sep dévalaison \sep didson \sep
-Vilaine.
+aris \sep sonar \sep Vilaine.
 
   \textit{  
   \centering{\textbf{Abstract}}\\
@@ -981,24 +985,26 @@ position of the didson and distance to the didson. To extrapolate the
 numbers of silver eel to the entire dam, the percentage of gate area monitored
 by sonar, and the ratio of the flow rates from gate 4 to other gates were used.
 In  2025-2026, numbers monitored for the correct setting,
-i.e. when the didson was well positioned in relation to the flows,
+i.e. when the sonar was well positioned in relation to the flows,
 at the surface and at the bottom on the gate (N = \num{\Sexpr{vvv$Nprim04.odot}}),
 have been extrapolated to all gates
 (N = \num{\Sexpr{vvv$N.odot}}).
-When the didson  was the wrong position, numbers are estimated from
+When the sonar  was the wrong position, numbers are estimated from
 densities of the same day (N = \num {\Sexpr{vvv$N.oplus}}). A model based on all days of
-monitoring was calibrated to estimate the numbers when the didson was not
+monitoring was calibrated to estimate the numbers when the sonar was not
 capable of providing a daily estimate of the migration
 (N = \num{\Sexpr{vvv$N.otimes}}).
 In  2025-2026, a quantitative estimation of downstream migration on the
 Vilaine, over the monitoring period is established at (N = \num
 {\Sexpr{vvv$N}}) or \Sexpr{vvv$total_weight} tonnes,
-but the largest flood events were missed.
-The interannual trends of this migration are detailed in the
-report and show and overall decreasing trend.}
+but the largest flood events were missed. Values calculated for the efficiency
+of the aris at the beginning of the season hint to a better quality of the
+detection when compared to the didson. The interannual trends of this migration
+are detailed in the report and show and overall decreasing trend.}
 
 Keywords : \textit{silver eel} \sep \textit{downtream migration}
-     \sep \textit{didson} \sep \textit{Vilaine}.
+     \sep \textit{didson} \sep \textit{aris}  \sep \textit{didson} \sep
+     \textit{Vilaine}.
   
 \end{abstract}
 
@@ -1089,7 +1095,9 @@ HEB au droit de la vanne 4 du barrage. Le faisceau du aris est comparable en
 hauteur et largeur avec celui de son prédécesseur, mais il peut enregistrer
 sur plus de 10 mètres de longueur et donc augmenter l'aire de suivi du pertuis.
 L'autre amélioration est une image de meilleure qualité, qui doit permettre de
-mieux discerner les anguilles.
+mieux discerner les anguilles. Les traitements des fichiers et des données ont
+été adpatés au nouveau format, et les premiers résultats sont disponibles pour
+ce qui concerne l'efficacité de la détection.
 
 \section{Matériel et méthodes}
 
@@ -1125,7 +1133,7 @@ req@sql <- str_c("with depouillement as (select dsf_timeinit,dsr_id,extract('mon
         -- select NULL,NULL,9,NULL,NULL,'41:45'::interval
         )
         select justify_hours(sum(temps_lecture)) from depouillement ")
-sumdepouillement <- query(req, base) %>% getquery()
+sumdepouillement <- query(req, base) |> getquery()
 save(sumdepouillement,file=str_c(datawdy,"sumdepouillement.Rdata"))
 req@sql <- str_c("with depouillement as (select dsf_timeinit,dsr_id,
         extract('month' from dsf_timeinit) as mois,
@@ -1141,16 +1149,16 @@ req@sql <- str_c("with depouillement as (select dsf_timeinit,dsr_id,
         sum(temps_lecture) as tps_h, 
         dsf_season from depouillement 
         group by dsf_season ")
-sumdepouillement_all <- query(req, base) %>% getquery()
+sumdepouillement_all <- query(req, base) |> getquery()
 save(sumdepouillement_all,file=str_c(datawdy,"sumdepouillement_all.Rdata"))
 
 
 cat("d3edj\n") #------------------------------------------ # ddde_dj dj=données journalières
 req@sql <- str_c("select * from did.v_dddedj where date>'",toutdebutdate,
     "' and date<'",datefin,"'")
-d3edj <- query(req, base) %>% getquery()
+d3edj <- query(req, base) |> getquery()
 #req@sql <- str_c("select * from did.v_dddedj where date='","2022-03-28","'")
-#query(req, base) %>% getquery()
+#query(req, base) |> getquery()
 save(d3edj,file=str_c(datawdy,"d3edj.all.Rdata"))
 #cat("vdlload\n")
 #vdlload<-sqldf("SELECT v_didsonlectures.dsf_id_csot, v_didsonlectures.dsf_filename, v_didsonlectures.dsf_timeinit,
@@ -1169,7 +1177,7 @@ req@sql <- str_c("select * from did.v_dddp
         where dsf_timeinit>'",toutdebut,
     "' and dsf_timeinit<'",fin,
     "'") # dsf_dsr_drr_psf
-dddp <- query(req, base) %>% getquery()
+dddp <- query(req, base) |> getquery()
 # xtabs(count~dsf_distancestart+dsf_incl+dsf_position,data=dddp)
 dddp$mois<-strftime(dddp$dsf_timeinit,'%m')
 dddp$mois<-factor(dddp$mois, levels=c("09","10","11","12","01","02","03","04"),	ordered =TRUE)
@@ -1189,7 +1197,7 @@ req@sql <- str_c("select dsf_timeinit,dsr_id,extract('month' from dsf_timeinit) 
         where dsf_timeinit>'",debut,
     "' and dsf_timeinit<'",fin,
     "'")
-tps <- query(req, base) %>% getquery()
+tps <- query(req, base) |> getquery()
 tps$temps_lecture <- as.numeric(as.difftime(tps$temps_lecture,units = "mins"))
 save(tps, file=str_c(datawdy,"tps.Rdata"))
 cat("dd (didsonfile + didsonread) \n")# ----------------------------------------------------------------------
@@ -1199,7 +1207,7 @@ req@sql <- str_c("select * from did.t_didsonfiles_dsf  dsf
         where dsr_csotismin and NOT dsr_pertefichiertxt AND dsf_timeinit>'",toutdebut,
     "' and dsf_timeinit<'",fin,
     "'") # dsf_dsr_drr_psf    
-dd <- query(req, base) %>% getquery() 
+dd <- query(req, base) |> getquery() 
 save(dd, file=str_c(datawdy,"dd.Rdata"))
 
 cat("ddall (didsonfile + didsonread) toutes les saisons \n")# ----------------------------------------------------------------------
@@ -1209,7 +1217,7 @@ req@sql <- str_c("select * from did.t_didsonfiles_dsf  dsf
         where dsr_csotismin and NOT dsr_pertefichiertxt AND dsf_timeinit>'",debut,
     "' and dsf_timeinit<'",fin,
     "'") # dsf_dsr_drr_psf    
-dd <- query(req, base) %>% getquery() 
+dd <- query(req, base) |> getquery() 
 save(dd, file=str_c(datawdy,"dd.Rdata"))
 
 #données journalières
@@ -1217,7 +1225,7 @@ cat("enj (daily data) \n")# ----------------------------------------------------
 req@sql <- str_c("select * from did.t_envjour_enj
         where enj_date>'",datedebut,
     "' and enj_date<'",datefin,"'")
-enj <- query(req, base) %>% getquery()
+enj <- query(req, base) |> getquery()
 if(nrow(enj)==0) stop("Il faut faire tourner le script calcul_debit_chargement_cond_env.R pour charger les données environnementales")
 save(enj,file=str_c(datawdy,"enj.Rdata"))
 #plot(enj$date,enj$enj_turb,type="l")
@@ -1225,7 +1233,7 @@ cat("environmental data \n") #--------------------------------------------------
 req@sql <- str_c("select * from did.t_env_env 
         where env_time>'",debut,
     "' and env_time<'",fin,"' order by env_time" )
-env <- query(req, base) %>% getquery()
+env <- query(req, base) |> getquery()
 #plot(env$env_time,env$env_tempaval,ylim=c(0,25))
 #points(env$env_time,env$env_tempamont,col="red")
 #points(env$env_time,env$env_tempair,col="blue",cex=0.2)
@@ -1237,7 +1245,7 @@ req@sql <- str_c("select * from did.v_ddde
     "' and dsf_timeinit<'",fin,
     "' and (dsr_csotismin or dsr_csotismin is NULL)",
     " and (NOT dsr_pertefichiertxt OR dsr_pertefichiertxt IS NULL)")
-ddde <- query(req, base) %>% getquery()
+ddde <- query(req, base) |> getquery()
 
 ddde$count=1
 # xtabs(count~dsf_distancestart+dsf_incl+dsf_position,data=ddde)
@@ -1277,7 +1285,7 @@ reqnblpm <- str_c("select count(*), psf_dir from did.t_didsonfiles_dsf  dsf
     "' and dsf_timeinit<'",fin,
     "' group by psf_dir " )
 req@sql <- reqnblpm
-nblpm <- query(req, base) %>% getquery()
+nblpm <- query(req, base) |> getquery()
 
 reqnblpmtout <- str_c("select count(*), dsf_season, psf_dir from did.t_didsonfiles_dsf  dsf 	
         join  did.t_didsonread_dsr dsr on dsr_dsf_id=dsf_id
@@ -1290,9 +1298,9 @@ reqnblpmtout <- str_c("select count(*), dsf_season, psf_dir from did.t_didsonfil
     "' and dsf_timeinit<'",fin,
     "' group by psf_dir, dsf_season" )
 req@sql <- reqnblpmtout
-nblpmtout <- query(req, base) %>% getquery()
+nblpmtout <- query(req, base) |> getquery()
 
-nblpmtout %>% pivot_wider(id_cols="dsf_season", names_from = psf_dir, values_from = count)
+nblpmtout |> pivot_wider(id_cols="dsf_season", names_from = psf_dir, values_from = count)
 
 reqlpm <- str_c("select * from did.t_didsonfiles_dsf  dsf 	
         join  did.t_didsonread_dsr dsr on dsr_dsf_id=dsf_id
@@ -1305,14 +1313,16 @@ reqlpm <- str_c("select * from did.t_didsonfiles_dsf  dsf
     "' and dsf_timeinit<'",fin,
     "'")
 req@sql <- reqlpm
-lpm <- query(req, base) %>% getquery()
+lpm <- query(req, base) |> getquery()
 lpm$date<-as.Date(lpm$dsf_timeinit,tz=Sys.timezone())
 save(nblpm,lpm,file=str_c(datawdy,"lpm.Rdata"))
 # FIN CHUNK database
 
-
-
 @
+
+
+
+
 % METTRE EVAL TRUE / FALSE POUR CALCULER/ACCELERER
 <<d3ej, echo=FALSE, eval=FALSE, results=hide >>=
 #CHUNK PRINCIPAL DE CALCUL
@@ -1325,9 +1335,9 @@ tapply(rowSums(ddde[, c("drr_eelplus", "drr_eelminus")], na.rm = TRUE), ddde$dsf
 # nouveau calcul 202
 # 2012-2013 2013-2014 2014-2015 2015-2016 2016-2017 2017-2018 2018-2019 2019-2020
 # 2617>586      1999>1984      1937      3808      2020      1425      1736      1434
-#2020-2021 2021-2022 2022-2023        2023-2024  2024-2025
-#     1985      1937      158   1690>1691   1747
-nrow(dddp)  
+#2020-2021 2021-2022 2022-2023        2023-2024  2024-2025 2025-2026
+#     1985      1937      158       1690>1691   1747          735
+nrow(dddp)  # 26608
 ddde$hour <- as.numeric(strftime(ddde$round_time, format = "%H", tz ="UTC"))
 
 stopifnot(length(which(duplicated(ddde$dsf_id))) == 0)
@@ -1473,9 +1483,9 @@ d3ej$ex[d3ej$optvanne4 == "0"] <- 0
 
 d3ej_perc_pos <-
     inner_join(
-        d3ej %>% group_by(dsf_season, ex) %>% dplyr::summarize(Nex = n()),
-        d3ej %>% group_by(dsf_season) %>% dplyr::summarize(N = n())
-    ) %>%
+        d3ej |> group_by(dsf_season, ex) |> dplyr::summarize(Nex = n()),
+        d3ej |> group_by(dsf_season) |> dplyr::summarize(N = n())
+    ) |>
     mutate(perc = Nex / N)
 
 d3ej$lecture <- !is.na(d3ej$dsr_id)
@@ -1567,12 +1577,12 @@ system.time(
 )
 # ATTENTION IL PEUT Y AVOIR UN PB AVEC INTERSECT SI LA METHODE EST CHARGEE PAR UN AUTRE PACKAGE
 # utilisateur     système      écoulé 
-#     103.36        3.32      109.55
+#     175        3.32      109.55
 save(d, file = str_c(datawdy, "d.Rdata")) # load(file=str_c(datawdy,"d.Rdata"))
 d3ej$area_intersect <- unlist(lapply(d, function(X)
           X$area_intersect))
 
-# d3ej %>% filter(area_intersect>0 & area_intersect<max(d3ej$area_intersect,na.rm=TRUE))%>%
+# d3ej |> filter(area_intersect>0 & area_intersect<max(d3ej$area_intersect,na.rm=TRUE))|>
 #		 ggplot() + geom_density(aes(x=area_intersect, fill=dsf_season), alpha=0.6)+
 #		 facet_wrap(~position)
 
@@ -1615,14 +1625,14 @@ rm(hpas, vanne, volet)
 # ET GARDER DANS VVV UN RESUME DE LA PERIODE DE PASSAGE
 ############################################
 d3ejs <- d3ej[d3ej$dsf_timeinit >= debut & d3ej$dsf_timeinit <= fin, ]
-res <- d3ejs %>%
-    group_by(dsf_incl,	dsf_depth, optvanne4) %>%
+res <- d3ejs |>
+    group_by(dsf_incl,	dsf_depth, optvanne4) |>
     dplyr::summarize(
         start = min(dsf_timeinit, na.rm = TRUE),
         end = max(dsf_timeinit, na.rm = TRUE),
         nbperiode = n()
-    ) %>%
-    filter (!is.na(dsf_depth) & optvanne4 != "sf", nbperiode > 10) %>%
+    ) |>
+    filter (!is.na(dsf_depth) & optvanne4 != "sf", nbperiode > 10) |>
     arrange(start)
 print(res, n = Inf, width = Inf)
 ppp <- list()
@@ -1709,7 +1719,7 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 # Ne lancer qu'une fois par an, télécharge les données
 
 # fonction avec paramètres pour Arzal
-
+library(jsonlite)
 get_sun_data <- function(date, 
     lat = 47.5167, 
     lon =-2.3762,
@@ -1775,7 +1785,7 @@ for (m in c("jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","d
 
 res <- do.call("rbind", ll)
 write_excel_csv2(res,
-    file = str_c(datawd,Y, "/lever_coucher.csv"))
+    file = str_c(datawd, CY, "/lever_coucher.csv"))
 @
 
 
@@ -1965,7 +1975,7 @@ logiciel de dépouillement ARISFish V2.8.0, tous deux de la société Soundmetri
 \end{figure}
 
 
-\subsection{Automatisation de la position verticale du didson}
+\subsection{Automatisation de la position verticale du sonar}
 
 La position verticale du sonar multifaisceaux a été automatisée avec un treuil
 en novembre 2017. Le treuil est relié à l'automate du barrage par une liaison
@@ -2110,14 +2120,16 @@ intervient dès octobre, à 700 \unit{\cubic\metre\per\second} en janvier et 120
 début mars. Les lectures sont effectuées en continu. 
 
 En 2025--2026, le aris remplace le didson, son prédécesseur. Il est mis en
-service le 7 novembre, subi une première avarie de communication du 9 au 17
+service le 7 novembre, subit une première avarie de communication du 9 au 17
 décembre, puis une panne le 23 décembre qui nécessitera son envoi sous
 garantie aux USA. Le aris est remis en place le 5 mars, après un bref dépannage
 par le didson du 8 au 20 janvier qui n'a pas fonctionné correctement.
-\TODO{Descriptif conditions hydro}
-1er pic 8-10 décembre 200m3
-mi-janvier 250-300
-fin janvier-début février 700
+Les conditions hydrauliques correspondent malheureusement à une crue majeure
+avec deux petites crues successives en décembre avec des débits de   
+\SI{200}{\cubic\metre\per\second} suivis d'une crue majeur qui débute
+mi-janvier avec des débits de l'ordre de
+\qtyrange{250}{300}{\cubic\metre\per\second} puis fin janvier-début février avec
+des débits exceptionnels de \SI{1700}{\cubic\metre\per\second}.
 
 Afin de protéger le aris de la corrosion, nous avons ajouté une anode
 sacrificielle en magnésium (Figure \ref{anodemg}) en plus de son anode en zinc.
@@ -2156,7 +2168,7 @@ en volet 1 m sous la surface (-7°) pour détecter les anguilles migrant sur le
 volet. Les polygones de couleur représentent les différentes sections
 d'échantillonnage en fonction de la distance. Le aris échantillonne 
 \num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonA$area_intersect/vvv$listdidson$didsonA$area_migration_frame,1)}}\%
-de la fenêtre de passage supposée. \TODO{RECALCUL FENETRE}
+de la fenêtre de passage supposée. 
 }
 \label{didsonsurface}
 \end{figure}
@@ -2168,7 +2180,7 @@ de la fenêtre de passage supposée. \TODO{RECALCUL FENETRE}
 profondeur lorsqu'il alterne entre des positions au fond et en surface à l 'aide
 du positionnement géré par l'automate. Le aris échantillonne 
 \num[round-mode=places,round-precision=1]{\Sexpr{round(100*vvv$listdidson$didsonD1$area_intersect/vvv$listdidson$didsonD1$area_migration_frame,1)}}\%
-de la fenêtre de passage supposée. \TODO{A SUPPRIMER ?}
+de la fenêtre de passage supposée. 
 }
 \label{didsonD1}
 \end{figure}
@@ -2219,21 +2231,23 @@ et après le coucher du soleil.
 Les débits ont été re-calculés au droit du barrage d'Arzal car les formules de
 débit étaient fausses, particulièrement en période de forts débits, où
 les formules en écoulement libres conduisaient des sous-estimations. 
-Les formules ont été recalculées à partir des débits de la station du
-pont de Cran 30 km en amont du barrage. Les nouveaux débits sont donnés pour les volets 
+Les formules ont été recalculées en 2024-2025 à partir des débits de la station
+du pont de Cran 30 km en amont du barrage. Les nouveaux débits sont donnés pour les volets 
 et pour les vannes avec la prise en compte de plusieurs formules en fonction des
 conditions d'écoulement (orifice dénoyé, orifice noyé, écoulement libre)
 \citep{briand_note_2015}. L'ensemble des fonctions de calcul de débit sont
 maintenant maintenues au sein du package
-\href{https://github.com/Eaux-et-Vilaine/SIVA}{SIVA} (Figure \ref{debits_ajustes}).
+\href{https://github.com/Eaux-et-Vilaine/SIVA}{SIVA} (Figure
+\ref{debits_ajustes}). 
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.5\textwidth]{2026/debits_ajustes2026}
 \caption[Débits recalculés 2026]{Débits recalculés en \Sexpr{CY}.
 Comparaison des débits mesurés au niveau de la station de Rieux (Pont de Cran - station
-hydrométrique), des débits calculés par l'automate du barrage d'Arzal et des
-débits recalculés par la méthode de \citet{briand_note_2015}.}
+hydrométrique \footnote{Les débits du pont de Cran pour 2025-2026 semblent en
+partie erronés, et font l'objet d'une verification.}), des débits calculés par l'automate du barrage d'Arzal
+et des débits recalculés par la méthode de \citet{briand_note_2015}.}
 \label{debits_ajustes}
 \end{figure}
 
@@ -2266,26 +2280,29 @@ sur chaque vanne \citep{briand_note_2015}.}
 Les fichiers sont recueillis au niveau du local de la passe (Figure
 \ref{vueaeriennebarrage}) à intervalles réguliers et rapatriés au siège de l'EPTB Vilaine.
 
-Les fichiers didson sont traités par le logiciel V5.27.48 (Soundmetrics) 
-pour réduire le temps de dépouillement. Le traitement (CSOT) retire les éléments
-stables de l'image (échos constants) et ne retient que des poissons, des objets, 
-voire rien en période de fort débit et forte turbidité. Ce processus permet de 
-réduire la taille des fichiers et de limiter le temps de dépouillement, mais il 
-dépend aussi des conditions. Le passage d'un banc de mulets, par exemple, pourra
-conduire à garder l'ensemble du fichier. Les seuils de traitement appliqués sont
-identiques aux années précédentes, 2.8 dB en volet et 2.5 dB en vanne.
+Les fichiers didson ont été traités par le logiciel V5.27.48 (Soundmetrics). 
+Le traitement (CSOT) consistait à retirer les éléments
+stables de l'image (échos constants) et ne retenir que des poissons, des objets, 
+voire rien en période de fort débit et forte turbidité. Ce processus permettait
+de réduire la taille des fichiers et de limiter le temps de dépouillement, mais il 
+dépendait aussi des conditions. Le passage d'un banc de mulets, par exemple,
+pouvait conduire à garder l'ensemble du fichier. Les seuils de traitement
+appliqués étaient de 2.8 dB en volet et 2.5 dB en vanne.
 
 Les fichiers aris sont traités par le logiciel ARISFish V2.8.0 (Soundmetrics).
 Pour la première saison avec cet appareil, nous avons appris à nous servir du
 nouveau logiciel, dont la prise en main est assez rapide ; et avec une meilleure
 qualité d'image que sur le didson, la distinction des anguilles est plus simple.
-Nous avons effectués des dépouillements de fichiers complets, et d'autres grâce
-au mode echogram qui est plus efficace que sur le didson (Figure
-\ref{arisfish}). L'echogram est une représentation visuelle compressée de tout 
+Nous avons effectués des dépouillements de fichiers complets grâce
+au mode "echogram" qui est plus efficace que sur le didson (Figure
+\ref{arisfish}). L'échogramme est une représentation visuelle compressée de tout 
 le fichier vidéo, où chaque pixel le long de l'axe horizontal représente une
 seule image, et l'axe vertical représente la distance. Pour chaque image, tous 
 les faisceaux du aris sont condensés en un seul. Le traitement par CSOT, plus
-complexe que celui du didson, est en cours de réglage pour le aris.
+complexe que celui du didson, est en cours de réglage pour le aris. Des essais
+ont également été effectués pour utiliser les traitements automatisés du
+logiciel fish-tracker qui devrait à terme permettre une automatisation de la
+détection des cibles.
 
 \begin{figure}[htbp]
 \centering
@@ -2330,15 +2347,21 @@ milieu du champ,
 \item \emph{InOut} l'anguille entre et ressort.
 \end{itemize}
 
+Le format de dépuillement du logiciel Aris ne retient que trois éléments, Up,
+Down et <--> et ces derniers sont automatiquement assignés en fonction de la
+direction de la numerisation du poisson (de l'avant vers l'arrière). Les
+informations sur la traversée du faisceau sont donc saisies en commentaires lors
+de la mesure des poissons.
+
 \subsection{Traitements}
 
 \label{partraitement}
 Les données sont récupérées depuis la base de données PostgreSQL à l'aide
 d'outils RODBC et DBI
 \citep{conway_RPostgreSQLInterfacePostgreSQL_2021, wickham_2022}.
+Les traitements ont été adaptés au nouveau format Aris qui reste proche de celui
+du didson avec des changements mineurs sur la base.
 
-
-\TODO{COMMENT ABORDER LE CHANGEMENT DE DISTANCE ?}
 Les suivis concernent quatre classes de tailles d'anguilles ($\tau$ formule \ref{eq_tau}) dont les probabilités de détection par le didson ne sont pas
 équivalentes en fonction des distances ($\delta$, formule \ref{eq_delta}, Figures
 \ref{didsonsurface} \ref{didsonD1}).
@@ -2346,7 +2369,9 @@ La fenêtre de détection est découpée en cinq quadrilatères situés à des
 distances croissantes $\delta$ (formule \ref{eq_delta}).
 Les résultats ont été regroupés en fonction de deux positions du didson ($k$, formule
 \ref{eq_k}). Les suivis sont ramenés à la durée d'un fichier de suivi, c'est à dire $t$=30 minutes.
-Les données sont séparées par saison de suivi de 2012-2013 à 2025-2026.
+Les données sont séparées par saison de suivi $s$ de 2012-2013 à 2025-2026. La
+saison 2025-2026 correspond à l'utilisation du sonar aris. Des fenêtres de
+suivi identiques ont été utilisée pour le didson et le aris.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{equation}
   \label{eq_tau}
@@ -2370,8 +2395,8 @@ Les données sont séparées par saison de suivi de 2012-2013 à 2025-2026.
       (13,15m[      
   \end{cases}
 \end{equation}
-Les positions du didson au cours des différentes années de suivi peuvent se
-résumer à 4 configurations,  sl correspond à un appareil penché pour essayer
+Les positions du didson au cours des différentes saisons de suivi peuvent se
+résumer à 4 configurations,  $sl$ correspond à un appareil penché pour essayer
 d'évaluer le positionnement vertical des anguilles dans la lame d'eau.
 \begin{equation}
   \label{eq_k}
@@ -2384,10 +2409,11 @@ d'évaluer le positionnement vertical des anguilles dans la lame d'eau.
   \end{cases}
  \end{equation}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-L'objectif des traitements est
+La majeure partie des traitements, y compris pour le aris, correspond aux
+positions $f_{5}$ et $s$. L'objectif des traitements est
 d'extrapoler le nombre d'anguilles observées au niveau du sonar
-$N_{4o}(t,\tau,\delta)$, à l'ensemble de la vanne 4, $N_4(t,\tau)$, puis à 
-l'ensemble du fleuve Vilaine $N(t,\tau)$. 
+$N_{4o}(t,\tau,\delta, s)$, à l'ensemble de la vanne 4, $N_4(t,\tau,s)$, puis à 
+l'ensemble du fleuve Vilaine $N(t,\tau,s)$. 
 
 \subsubsection{Efficacité de la détection}\label{par_traitement_efficacite}
 
@@ -2395,18 +2421,20 @@ Le nombre observé par les opérateurs du didson pour chaque classe de
 taille correspond au nombre d'anguilles
 migrant multiplié par l'efficacité du didson $E_k(t,\delta,\tau,t)$, calculée pour
 chaque classe de taille $\tau$ , chaque classe de distance $\delta$ et pour les
-différentes positions du didson $k$ (Formule \ref{eq_efficacite}).
+différentes positions du sonar $k$ et pour l'ensemble des saisons $s$ (Formule
+\ref{eq_efficacite}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{equation}
 \label{eq_efficacite}
-N'_{o4}(t,\tau,\delta,k)= N_{o4}(t,\tau,\delta,k) \times E_k(t,\delta,\tau)\\
+N'_{o4}(t,\tau,\delta,k,s)= N_{o4}(t,\tau,\delta,k,s) \times E_k(t,\delta,\tau,s)\\
 \end{equation} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 Le nombre de détections disponibles pour le didson est trop faible
-pour permettre de tester une variation temporelle de l'efficacité du didson. 
+pour permettre de tester une variation temporelle intrasaisonnière de
+l'efficacité du didson.
 La somme des effectifs observés sur l'ensemble de chaque saison et pour chaque
 position du didson sert de base au calcul.
-$$N_{o4}(\tau,\delta,k)=\sum_t N_{o4}(t,\tau,\delta,k,t)$$
+$$N_{o4}(\tau,\delta,k,s)=\sum_t N_{o4}(t,\tau,\delta,k,s, t)$$
 Si l'efficacité était de 100\%, le nombre d'anguilles détectées devrait
 augmenter régulièrement avec la distance au didson en proportion de
 l'augmentation de la surface couverte par le faisceau $S(k)$ (Figure \ref{didsonsurface}). 
@@ -2415,8 +2443,8 @@ l'augmentation de la surface couverte par le faisceau $S(k)$ (Figure \ref{didson
 \begin{equation}
 \label{eq_efficacite2}
 \begin{aligned}
-&N_{o4}(\tau,\delta+1,k)=\\
-&N_{o4}(\tau,\delta,k) \times \frac{S(\delta+1,k)}{S(\delta,k)}
+&N_{o4}(\tau,\delta+1,k,s)=\\
+&N_{o4}(\tau,\delta,k,s) \times \frac{S(\delta+1,k)}{S(\delta,k)}
 \end{aligned}
 \end{equation} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2435,16 +2463,17 @@ En effet, d'après \ref{eq_efficacite} et \ref{eq_efficacite2}, on a (formule
 \begin{equation}
 \label{eq_efficacite3}
 \begin{aligned}
-& E(\delta+1,\tau,k)=\\
-& E(\delta,\tau,k)\times\frac{S(\delta+1,k)}{S(\delta,k)}\times\frac{N'_{o4}(\tau,\delta,k)}{N'_{o4}(\tau,\delta+1,k)}\\
+& E(\delta+1,\tau,k,s)=\\
+&
+E(\delta,\tau,k,s)\times\frac{S(\delta+1,k,s)}{S(\delta,k,s)}\times\frac{N'_{o4}(\tau,\delta,k,s)}{N'_{o4}(\tau,\delta+1,k,s)}\\
 \end{aligned}
 \end{equation} 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-En pratique, les effectifs n'augmentent pas avec la surface de détection, et la
-diminution dépend de la classe de taille. Les rapports des effectifs corrigés de
-la taille du faisceau servent de base au calcul de l'efficacité (hypothèse 1, 
-Figure \ref{fig_diag_efficacite})
+En pratique, pour le didson les effectifs n'augmentent pas avec la surface de
+détection, et la diminution dépend de la classe de taille. Pour la aris les
+baisses d'efficacité sont moins marquées. Pour les deux appareils, les rapports
+des effectifs corrigés de la taille du faisceau servent de base au calcul de l'efficacité (hypothèse 1, Figure \ref{fig_diag_efficacite})
 
 En prenant comme référence E=1 pour
 les classes de distance où les détections sont maximales, on pourrait calculer
@@ -2456,7 +2485,7 @@ voit attribuer la note de 1. Or un examen des qualités de détection montre cla
 un contraste entre les positions $k=$ volet ou vannes, en fonction
 des classes de distance au didson et de la taille (Figure
 \ref{qualite_distance}).
-Les distances au didson sont déjà prises en compte dans le calcul des
+Les distances au sonar sont déjà prises en compte dans le calcul des
 efficacités, il reste donc à prendre en compte la diminution des efficacités en
 fonction de la position et de la taille. L'idée est que le ratio
 d'anguilles douteuses (et donc écartées des comptages) est proportionnel
@@ -2467,7 +2496,9 @@ A partir de 2019-2020, au lieu d'attribuer 1 comme maximum de classe, on
 attribue la valeur $q$ qui est le rapport entre le pourcentage d'anguilles de bonne
 qualité (4 ou 5) dans la classe de taille observée et la classe de référence :
 $\tau=>80cm, k =surface$. En outre, les données sont analysées sur les détections de toutes les saisons (Figures
-\ref{qualite_distance_volet_all}, \ref{qualite_distance_vanne_all}).
+\ref{qualite_distance_volet_all}, \ref{qualite_distance_vanne_all}). Une
+adaptation devra être apportée en séparant les données de qualité aris et
+didson lorsque suffisamment de données de qualité seront disponibles.
 
 \begin{figure}[htbp]
        \includegraphics[width=0.5\textwidth]{visio_efficacite_didson.png}
@@ -2621,7 +2652,7 @@ N_d\otimes=\frac{\sum_{t,k} N(t,k)\odot*V\otimes}{V\odot}
 \end{equation}
 Pour les jours où aucun suivi n'a été effectué à cause de problèmes
 techniques, les effectifs $N_d\oplus$ ont été interpolés à partir de la tendance
-des effectifs journaliers par un modèle gam basé sur la
+des effectifs journaliers par un modèle random forest basé sur la
 tendance saisonnière et le débit.
 
 \subsubsection{Calcul des biomasses}
@@ -2678,13 +2709,13 @@ cor(d3edj$debitvilainej,d3edj$enj_turb) # NA
 cor(d3edj$debitvilainej,d3edj$enj_turb, use="complete.obs") # 0.76
 
 #' fonction de graphique des débits et turbidités et des pb de fonctionnement
-#' @param ylim2   limite du graph
+#' @param ylim   limite du graph
 #' @param  ytop  loc max des labels sur l'axe
 plotdebitturbidite <- function(ylim = 1000, ytop=800, d3ej, d3edj){
   thisseason_d3ej <- d3ej$date>=datedebut
   thisseason_d3edj <- d3edj$date>=datedebut
   yat <- pretty(c(0, ytop)) # loc des labels
-  yat2<-yat/4
+  yat2<-round(yat/8)
   # ajoute de la place à gauche
   par(oma=c(0,2,0,0))
   #calcul des problèmes d'acquistion
@@ -2738,16 +2769,17 @@ plotdebitturbidite <- function(ylim = 1000, ytop=800, d3ej, d3edj){
   
   #rect(xleft=date_seuil_pb_lentille,ybottom=102,xright=as.Date(max(d3ej$dsf_timeinit)),ytop=1000,col=makeTransparent("yellow",70),border="orange")
   # si le premier elt du polygone est sup 100 et tout seul ça plante
-  
+  maxo <- c(100,pmax(100,d3edj$deb_qtotalj[thisseason_d3edj]),100)
+  maxo[is.na(maxo)] <- 100
   polygon(c(min(d3edj$date[thisseason_d3edj])-1,
           d3edj$date[thisseason_d3edj],
           max(d3edj$date[thisseason_d3edj])+1),
-      c(100,pmax(100,d3edj$deb_qtotalj[thisseason_d3edj]),100),
+          maxo,
       col=turquoise_EV,border=NA)
   # petit ajustement 2018-2019 pour que le gris finisse à 100
   #polygon(d3edj$date,pmax(100,d3edj$debitvilainej),col="grey",border=NA)
   points(d3edj$date[thisseason_d3edj][thisseason_d3edj],d3edj$debitvilainej[thisseason_d3edj],col=turquoise_EV,type="l")
-  points(d3edj$date[thisseason_d3edj],d3edj$enj_turb[thisseason_d3edj]*4,col="black",type="l",lty=2)
+  points(d3edj$date[thisseason_d3edj],d3edj$enj_turb[thisseason_d3edj]*8,col="black",type="l",lty=2)
   axis(2, col=turquoise_EV, at=yat, labels=yat,col.axis=turquoise_EV)
   axis(side=2, at=yat, labels=yat2, col=rouille, line=2,col.axis=rouille)
   mtext(side=2, line=4, "Débit journalier m3/s et turbidité (NTU)")
@@ -2756,24 +2788,21 @@ plotdebitturbidite <- function(ylim = 1000, ytop=800, d3ej, d3edj){
 
 png(file=str_c(imgwdy,"debitturbidite.png"),width = 8, height = 8, units = 'in', res = 300)
 #d3edj<-d3edj[!is.na(d3edj$enj_turb),
-plotdebitturbidite(ylim= 1600, ytop= 1500, d3ej=d3ej, d3edj=d3edj)
+plotdebitturbidite(ylim= 1800, ytop= 1500, d3ej=d3ej, d3edj=d3edj)
 dev.off()
 @
-\TODO{MAJ}
-Après quelques ouvertures en surface (volets) en septembre, un premier pic de
-crue précoce à \SI{260}{\cubic\metre\per\second} est observé dès octobre. Puis
-des pics de débit à \SI{700}{\cubic\metre\per\second},
-\SI{1200}{\cubic\metre\per\second} et \SI{400}{\cubic\metre\per\second} 
-se succèdent au cours de la saison, traduisant une succession d'événements hydrologiques 
-intenses et rapprochés. Ces débits, et notamment la crue intervenue entre le 24
-et le 31 janvier avec des niveaux à Redon proches des événements historiques de
-2001, et localement comparables aux plus fortes crues observées depuis plusieurs
-décennies, conduisent à caractériser la saison 2025-2026
-comme une année à l'hydraulicité exceptionnelle (Figures \ref{debitturbidite} et \ref{fonctionnementvanne}).
-Les turbidités vont dépasser \SI{50}{NTU} à partir de janvier
-et monter à des valeurs au-delà de 100 lors des trois pics de crue (Figure
-\ref{debitturbidite}).
 
+Les premières ouvertures de vannes ont lieu en décembre. Une première petite
+crue intervient en Janvier, suivi d'un pic de crue exceptionnel à partir du 21
+janvier à \SI{1500}{\cubic\metre\per\second} jusqu'au 25 février.
+Ces débits, qui correspondent à des débits de crue de fréquence de retour 
+centenale, conduisent à caractériser la saison 2025-2026
+comme une année à l'hydraulicité exceptionnelle, au même titre que la saison
+2024-2025 (Figures \ref{debitturbidite} et \ref{fonctionnementvanne}).
+Les turbidités augmentent à des valeurs au delà de \SI{40}{NTU} lors des crues
+(Figure \ref{debitturbidite}).
+Un problème d'enregistrement au barrage explique l'absence de données en
+février et en avril.
 
 \begin{figure}[ht!]
   \centering
@@ -3081,8 +3110,9 @@ L'ensemble des problèmes techniques est résumé sur les Figures
 \input{../table/2026/tabflsall.tex}
 
 
-\subsubsection{Positionnement du didson}
+\subsubsection{Positionnement du sonar}
 <<positionnement, echo=FALSE, eval=FALSE, results=hide>>=
+library("vcd")
 # pour extrapoler d3ej$ex>1
 d3ej2 <- d3ej[d3ej$dsf_season==saison,]
 # JE passe sur un nouveau d3ej2 pour pas casser le dsf_position
@@ -3249,9 +3279,10 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
                 \caption{Avril}
                 \label{position04}
        \end{subfigure}        
-    \caption[Position du didson par rapport à la vanne 4]{Position du didson et de
-    la vanne 4, taille des rectangles relative au nombre d'occurences d'un type
-    de positionnement de vanne et d'un type de positionnement didson pour chaque mois.
+    \caption[Position du sonar par rapport à la vanne 4]{Position du sonar et
+    de la vanne 4, taille des rectangles relative au nombre d'occurences d'un type
+    de positionnement de vanne et d'un type de positionnement sonar pour chaque
+    mois.
     En lignes, positionnement du didson, 00 = pas de données, 0 = pas de
     lecture, s = surface (Figure \ref{didsonsurface}), f = fond (Figure
     \ref{didsonD1}).
@@ -3259,13 +3290,13 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
     f = fond, sf = surface et fond (l'ouverture change au cours des 30 minutes). 
     
     Couleurs :
-    \textbf{\textcolor{orange_EV}{orange}} le didson n'enregistre
+    \textbf{\textcolor{orange_EV}{orange}} le sonar n'enregistre
     pas pour des raisons techniques, \textbf{noir} vanne fermée, \textbf{\textcolor{Gray}{gris}} pas de lecture,
-    \textbf{\textcolor{turquoise_EV}{turquoise}} le didson est bien positionné,
-    \textbf{\textcolor{rouille}{marron}} le didson enregistre mais il est mal
+    \textbf{\textcolor{turquoise_EV}{turquoise}} le sonar est bien positionné,
+    \textbf{\textcolor{rouille}{marron}} le sonar enregistre mais il est mal
     placé ou encore (et c'est le cas pour la majorité des périodes) la vanne
     4 est fermée et une vanne ou un volet continue à débiter.
-    Grâce à l'automate, le nombre de périodes où le didson est mal placé s'est
+    Grâce à l'automate, le nombre de périodes où le sonar est mal placé s'est
     considérablement réduit.}
     \label{fig_position}
 \end{figure}
@@ -3287,22 +3318,22 @@ round-precision = 0]{\Sexpr{vvv$perc$"0"}}\% du temps,
   \item dans tous les autres cas, le pertuis 4 est ouvert
   \begin{itemize}
   \item 
-      le didson n'a pas pu être positionné (problèmes techniques)
+      le sonar n'a pas pu être positionné (problèmes techniques)
       \num[round-mode = places,
 round-precision = 0]{\Sexpr{vvv$perc$"2"}}\% du temps (rectangles
       \textbf{\textcolor{orange_EV}{orange}}),
   \item
-      le  didson fonctionne, il est bien positionné
+      le  sonar fonctionne, il est bien positionné
       \num[round-mode = places,
 round-precision = 0]{\Sexpr{vvv$perc$"1"}}\% du temps (rectangles
         \textbf{\textcolor{turquoise_EV}{turquoise}}),
   \item
-      le didson fonctionne alors qu'il est mal positionné (rectangles
+      le sonar fonctionne alors qu'il est mal positionné (rectangles
       \textbf{\textcolor{rouille}{marron}}), mais les fichiers ont quand même
       fait l'objet d'un dépouillement seulement \num[round-mode = places,
 round-precision = 0]{\Sexpr{vvv$perc$"3"}}\% du temps,
    \item  
-      les fichiers du didson n'ont pas été lus, ou le didson n'a pas
+      les fichiers du sonar n'ont pas été lus, ou le sonar n'a pas
       fonctionné, pendant \num[round-mode = places,
 round-precision = 0]{\Sexpr{vvv$perc$"4"}}\% du
       temps (zones \textbf{\textcolor{Gray}{grises}}).
@@ -3310,10 +3341,10 @@ round-precision = 0]{\Sexpr{vvv$perc$"4"}}\% du
 \end{itemize}
 \end{samepage}
 
-Cette année, les problèmes de fonctionnement du didson en octobre, novembre,
-février, mars et avril sont visibles (en orange, Figure \ref{fig_position}). 
-Il s'agit essentiellement de problèmes de communication via le
-câble avec le didson. Globalement, il y a très peu d'enregistrements sur des
+Cette année, les problèmes de fonctionnement du aris sont visibles en
+octobre et novembre, mais correspondent aussi à l'arrêt complet en janvier et
+février (en orange, Figure \ref{fig_position}).
+Globalement, il y a très peu d'enregistrements sur des
 périodes où le didson est mal positionné (en marron), quand c'est le cas, il
 peut s'agir d'écoulement en volets ailleurs sur le barrage alors que la vanne 4
 a été fermée. 
@@ -3353,11 +3384,21 @@ dddp$pblens <- dddp$date > dmy(23012018) & dddp$date <  dmy(23012018)
 dddp[dddp$psf_l_cm==0,]
 dddp<-dddp[!is.na(dddp$psf_l_cm)&dddp$psf_l_cm>0,]
 nat=nrow(dddp)
+dddp$psf_radius_m[dddp$psf_radius_m >15] <-  15
 # ci dessous attention on coupe pour des classes de distance différentes
 dddp$psf_l_cl<-cut(dddp$psf_l_cm,c(0,45,60,150)) # classes de taille
+
+# correction 2026 8 valeurs 4.03 à 4.92 que je repasse à 5
+dddp$psf_radius_m[dddp$psf_radius_m < 5 & dddp$dsf_season == "2025-2026"] <- 5.01
+
+dddp$psf_radius_m[dddp$psf_radius_m < 5]
 dddp$c_radius<-cut(dddp$psf_radius_m,c(0,7,9,11,13)) # classes de distance
 dddp$psf_l_cl2<-cut(dddp$psf_l_cm,c(0,45,60,80,150)) # classes de taille (ajout d'une classe à 80 cm) cette variable prend le nom de ***taille_cm***
 dddp$c_radius2<-cut(dddp$psf_radius_m,c(2,5,7,9,11,13,15)) # classes de distance (cette variable prend le nom de ***distance_m*** dans efficacite
+
+
+
+
 
 # FOND 
 dddpf3<-dddp[dddp$dsf_position=="vanne"&dddp$dsf_distancestart<5,]
@@ -3370,6 +3411,7 @@ dddpf3$c_radius2<-cut(dddpf3$psf_radius_m,c(3,5,7,9,11,14)) # classes de distanc
 #describe(dddpf3$psf_radius_m)
 # VOLET
 dddpv<-dddp[dddp$dsf_position=="volet",]
+
 dddpv$c_radius<-cut(dddpv$psf_radius_m,c(5,7,9,11,13,15)) # classes de distance
 dddpv$c_radius2<-cut(dddpv$psf_radius_m,c(5,7,9,11,13,15)) # classes de distance
 #hist(dddpv$psf_radius_m)
@@ -3545,10 +3587,13 @@ save(dddp, file = str_c(datawdy,"dddp1.Rdata"))
 vvv$nat <- nat
 save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 @
-La qualité des anguilles détectées est notée par l'opérateur avec un facteur allant de 1 (très mauvaise qualité) à 5 (très bonne
-qualité). Les images de qualité 1 sont écartées comme trop douteuses. L'analyse
-de la qualité des anguilles en fonction de leur taille et de la distance de
-détection montre des résultats cohérents lorsqu'on rassemble les images de
+La qualité des anguilles détectées est notée par l'opérateur avec un facteur allant de 1 
+(très mauvaise qualité) à 5 (très bonne qualité). 
+Les images de qualité 1 sont écartées comme trop douteuses. 
+
+L'analyse de la
+qualité des anguilles en fonction de leur taille et de la distance de détection 
+montre des résultats cohérents lorsqu'on rassemble les images de
 toutes les saisons (Figures \ref{qualite_distance_volet_all},
 \ref{qualite_distance_vanne_all}):
 \begin{itemize}
@@ -3557,15 +3602,17 @@ grande des colonnes),
 \item plus on s'éloigne du didson, plus la qualité des images détectées diminue,
 \item la qualité est globalement meilleure en surface qu'au fond.
 \end{itemize}
-Pour la saison \Sexpr{saison}, les détections sont majoritairement faites en
-vanne \ref{qualite_distance2025-2026}. Dans ces conditions, les détections de
-petites anguilles $\tau$ <45cm~\text{mâles} et 45-60cm~\text{petites femelles} sont très réduites, et ces
-effectifs faibles se traduisent sur l'ensemble des saisons de suivi dans le
-diagramme \ref{qualite_distance_vanne_all} où dominent les anguilles de 60 à 80cm. 
-Cette année encore, la diminution des qualités d'anguilles perçues par les
-lecteurs sont conformes à une diminution progressive des qualités d'images à
-mesure que l'on s'éloigne du didson, et on retrouve une meilleure qualité des images en surface.
-
+Un examen attentif de la \Sexpr{saison} pour les détections effectuées avec le
+aris \ref{qualite_distance2025-2026} rertouve des détections limitées de
+petites anguilles $\tau$ <45cm~\text{mâles} et 45-60cm~\text{petites femelles}.
+Mais dans tous cas, et particulièrement en surface, il y a une augmentation de
+la qualité des détection quand on compare à l'ensemble des données historiques
+\ref{qualite_distance_vanne_all}. Compte tenu de la saison tronquée, et donc
+de la propbable perte de la migration des plus grandes anguilles lors des crues
+de janvier et fevrier, il reste difficile de comparer les proportions
+d'anguilles détectées. On retrouve comme sur les images du didson 
+la diminution progressive des qualités d'images à mesure que l'on s'éloigne du
+aris, et la meilleure qualité des images en surface. 
 
 
 
@@ -3578,7 +3625,7 @@ mesure que l'on s'éloigne du didson, et on retrouve une meilleure qualité des 
                 \hspace*{25mm}\caption{\small 2025-2026 : volet et vanne \\
                 $\delta$=5-15m N=\Sexpr{vvv$nqualite}\\
                 }
-                \label{/qualite_distance2025-2026}
+                \label{qualite_distance2025-2026}
        \end{subfigure}%     
         \\
       \begin{subfigure}{0.45\textwidth}
@@ -3615,9 +3662,9 @@ mesure que l'on s'éloigne du didson, et on retrouve une meilleure qualité des 
 
 L'analyse de l'efficacité a été conduite sur l'ensemble des anguilles détectées
 (\num{\Sexpr{round(vvv$nat,0)}}) en
-fonction de la distance au didson et de la taille des anguilles. 
+fonction de la distance au sonar et de la taille des anguilles. 
 Les anguilles de plus petite taille sont clairement moins détectées loin du
-didson (Figures \ref{taille_distance}, \ref{taille_dist_mois_all}).
+sonar (Figures \ref{taille_distance}, \ref{taille_dist_mois_all}).
 La corrélation entre la taille des anguilles mesurées
 et la distance d'observation est significative (Pearson
 cor=\num{\Sexpr{round(vvv$cor_dddp[["estimate"]],2)}}, p<0.001) (Figure
@@ -3632,9 +3679,10 @@ cor=\num{\Sexpr{round(vvv$cor_dddp[["estimate"]],2)}}, p<0.001) (Figure
   distance au sonar. Couleur en fonction du nombre d'observations par carré.
   Les polygones d'isodensité permettent de mettre en évidence la relation
   distance - taille (les plus petites anguilles ne sont visibles que près du
-  didson, on distingue aisément les deux modes \say{mâles} centré autour de 40 cm
+  sonar, on distingue aisément les deux modes \say{mâles} centré autour de 40 cm
   et \say{femelles} centré autour de 75 cm).
-  Les données correspondent à toutes les anguilles enregistrées depuis 2012.}
+  Les données correspondent à toutes les anguilles enregistrées depuis 2012 et
+  combinent les résultats des deux sonars.}
   \label{taille_distance}
 \end{figure}
 %=====================================================================
@@ -3649,7 +3697,7 @@ cor=\num{\Sexpr{round(vvv$cor_dddp[["estimate"]],2)}}, p<0.001) (Figure
 \end{figure}
 %=====================================================================
 La comparaison de la distribution des tailles observées en fonction de la
-distance au didson met clairement en avant l'arrivée de nombreuses anguilles
+distance au sonar met clairement en avant l'arrivée de nombreuses anguilles
 mâles qui n'avaient pas été observées jusqu'alors (Figures
 \ref{taille_distance}, \ref{taille_dist_mois}).
 %=====================================================================
@@ -3657,7 +3705,7 @@ mâles qui n'avaient pas été observées jusqu'alors (Figures
   \centering
   \includegraphics[width=0.4\textwidth]{2026/taille_dist_mois}
   \caption[Taille des anguilles \Sexpr{saison}]{Structure de taille des
-  anguilles en fonction de la distance au sonar et du mois en \Sexpr{saison}.}
+  anguilles en fonction de la distance au aris et du mois en \Sexpr{saison}.}
   \label{taille_dist_mois}
 \end{figure}
 %=====================================================================
@@ -3882,16 +3930,18 @@ dddp$distancestart <- 5
 #unique(dddp$dsf_distancestart)
 #dddp$psf_radius_m[dddp$psf_radius_m<=3]
 dddp$distancestart[dddp$dsf_distancestart<2.98] <- 3
-dddp <- chnames(dddp, c("psf_l_cl2","c_radius2","dsf_position"), c("taille_cm","distance_m","position"))
+dddp <- chnames(dddp, c("psf_l_cl2", "c_radius2", "dsf_position", "dsf_sonar"), 
+c("taille_cm", "distance_m", "position", "sonar"))
 dddp$taille_cm <- factor(dddp$taille_cm,ordered=TRUE)
-dddp$distance_m <- factor(dddp$distance_m,levels=c("(2,5]","(5,7]","(7,9]","(9,11]","(11,13]","(13,15]"))
+dddp$distance_m <- factor(dddp$distance_m, levels=c("(2,5]","(5,7]","(7,9]","(9,11]","(11,13]","(13,15]"))
 dddp$distance_m[dddp$distance_m=="(2,5]" & dddp$saison=="2014-2015"] <-"(5,7]" # début 2.98
+dddp$distance_m[dddp$distance_m=="(2,5]" & dddp$saison=="2025-2026"] <-"(5,7]" # correction des 8 valeurs 2025
 #table(dddp$distancestart,dddp$distance_m,dddp$saison)
 
-N <- dddp %>% 
-    dplyr::group_by(saison,taille_cm,distance_m, position, distancestart) %>% 
+N <- dddp |> 
+    dplyr::group_by(saison,taille_cm,distance_m, position, distancestart, sonar) |> 
     dplyr::summarize(N=sum(count),.groups="drop")
-#N %>% print(n=500)
+#N |> print(n=500)
 corrected<-
     rbind(
         data.frame("position"="volet",
@@ -3925,7 +3975,7 @@ N$distance_m <- factor(N$distance_m,levels=c("(2,5]","(5,7]","(7,9]","(9,11]","(
 N$NC <- N$N/N$corrected
 # selection du max des Nombre corrigés de l'augmentation du rayon sur l'ensemble des 
 # distances de détection
-maxeff <- N %>% group_by(position, distancestart, saison,taille_cm) %>% dplyr::summarize(maxeff=max(NC, na.rm=TRUE),.groups="drop") 
+maxeff <- N |> group_by(position, distancestart, saison,taille_cm) |> dplyr::summarize(maxeff=max(NC, na.rm=TRUE),.groups="drop") 
 N <- left_join(N,maxeff,by=c("position", "taille_cm", "distancestart", "saison"))
 
 ########################
@@ -3939,14 +3989,14 @@ N <- left_join(N,maxeff,by=c("position", "taille_cm", "distancestart", "saison")
 # On calcule les effectifs par classe de qualité >4 et 5, pour les groupes taille*position
 
 Nq <- dddp |> 
-    mutate(q45=psf_q>3)%>%
-    filter(!is.na(q45)) %>%
-    group_by(taille_cm, position,q45,saison) %>% 
+    mutate(q45=psf_q>3)|>
+    filter(!is.na(q45)) |>
+    group_by(taille_cm, position,q45,saison) |> 
     dplyr::summarize(N=n(),.groups="drop")
 # on passe en format large pour avoir les deux colonnes côte à côte et calculer le ratio entre anguilles
 # de qualité >=4 (4,5) et celles <3 (2,3)
-Nq2 <- Nq %>% 
-    pivot_wider(names_from="q45",names_prefix ="q45_",values_from="N") %>%
+Nq2 <- Nq |> 
+    pivot_wider(names_from="q45",names_prefix ="q45_",values_from="N") |>
     #dplyr::mutate(q45_FALSE = replace_na(q45_FALSE, 0)) |> # un NA en 2019-2020 (80,150) mais viré après
     mutate(ratio_qal=q45_TRUE/(q45_TRUE+q45_FALSE))
 
@@ -3954,13 +4004,13 @@ Nq2 <- Nq %>%
 
 # la référence est la classe de taille (80,150] #  0.6875000 0.6614173 0.7901235 0.8510638 .8660714 0.9375000 0.8529412
 # 1.0000000
-ref_volet <- Nq2 %>%
-    filter(position=="volet" & taille_cm=="(80,150]" & !saison %in% c("2017-2018","2018-2019","2019-2020")) %>%
-    pull(ratio_qal) %>%
+ref_volet <- Nq2 |>
+    filter(position=="volet" & taille_cm=="(80,150]" & !saison %in% c("2017-2018","2018-2019","2019-2020")) |>
+    pull(ratio_qal) |>
     mean()
 # on calcule le coefficient maximum d'efficacité (ratio_qal) par année, position, et classe de taille
-Nq3 <- Nq2 %>%
-    mutate(ratio_qal_cor=pmin(ratio_qal/ref_volet,1)) %>%
+Nq3 <- Nq2 |>
+    mutate(ratio_qal_cor=pmin(ratio_qal/ref_volet,1)) |>
     dplyr::select(taille_cm, position, ratio_qal_cor, saison)
 # print(Nq3, n=Inf)
 Nq3[is.na(Nq3$ratio_qal_cor),"ratio_qal_cor"] <-1
@@ -3982,13 +4032,23 @@ png(file=str_c(imgwdy,"nombre_taille_distance.png"),width=40,height=20, units = 
 N$distance_mc <- as.numeric(N$distance_m)
 maxeffplot <- subset(N, NC==maxeff)
 
-(N %>% 	
+(N |> 	
       ggplot()+
+       geom_rect(
+          data = N |>
+              dplyr::filter(      
+                  saison == "2025-2026"
+              ),
+          aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf),
+          fill = "lightblue",
+          inherit.aes = FALSE
+      ) +
       geom_point(aes(x=distance_mc, y=maxeff), colour="black", pch=21, fill="yellow", size=4,
           data=maxeffplot)+
       geom_point(aes(x=distance_mc,y=N,colour=taille_cm,group=taille_cm))+
       geom_line(aes(x=distance_mc,y=N,colour=taille_cm,group=taille_cm))+
       geom_point(aes(x=distance_mc,y=NC,colour=taille_cm,group=taille_cm), pch=13)+
+
       geom_line(aes(x=distance_mc,y=NC,colour=taille_cm,group=taille_cm),lty=3)+
       scale_colour_manual("Classe taille",values=c(bleu_EV,turquoise_EV,orange_EV,jaune_EV))+
       scale_x_continuous(breaks=1:6,labels=levels(N$distance_m)) +
@@ -4007,7 +4067,7 @@ dev.off()
 
 #pdf(file=str_c(imgwdy,"efficacite_taille_volet.pdf"),width=8,height=4)
 #(g<- 
-#			N %>% filter(saison=="2019-2020" & position=="volet")	%>%
+#			N |> filter(saison=="2019-2020" & position=="volet")	|>
 #			
 #			ggplot()+
 #			geom_point(aes(x=distance_m,y=N,colour=taille_cm,group=taille_cm))+
@@ -4031,8 +4091,8 @@ dev.off()
 # Même graphique que pour les volets pour l'année en cours
 #pdf(file=str_c(imgwdy,"efficacite_taille_f5.pdf"),width=8,height=4)
 #(g<- 
-#			N %>% filter(saison=="2019-2020", dsf_position=="vanne")	%>%
-#			mutate(c_radius2=factor(c_radius2, levels=c("(5,7]","(7,9]","(9,11]","(11,13]","(13,15]"))) %>%
+#			N |> filter(saison=="2019-2020", dsf_position=="vanne")	|>
+#			mutate(c_radius2=factor(c_radius2, levels=c("(5,7]","(7,9]","(9,11]","(11,13]","(13,15]"))) |>
 #			
 #			ggplot()+
 #			geom_point(aes(x=c_radius2,y=N,colour=taille_cm,group=taille_cm))+
@@ -4112,7 +4172,7 @@ N$E[ok]<-predict(gef12,type="response")
 N$E[N$E>1]<-1
 N$E[N$E<0.02]<-0 # sinon extrapole terriblement...
 N$label<-round(100*N$E)
-N$label[N$E<1]<-round(100*N$E,1)[N$E<1]
+N$label[N$E<1 & !is.na(N$E)]<-round(100*N$E,1)[N$E<1 & !is.na(N$E)]
 #A ce stade je recalcule les effectifs corrigés en fonction de la régression
 N$Ncor<-N$N/N$E
 N$Ncor[is.na(N$Ncor)]<-0
@@ -4178,16 +4238,16 @@ g <-  ggplot(N, aes(y=taille_cm,x=distance_m))+
 print(g)
 dev.off()
 
-corr <- corrected %>% 
+corr <- corrected |> 
     rename("coef"="corrected")
-corr%>%group_by(position) %>%summarize(coeffall=sum(coef)) # 8.33
+corr|>group_by(position) |>summarize(coeffall=sum(coef)) # 8.33
 
 # l'efficacite moyenne E est pondérée par la surface de chaque faisceau. E0 c'est avant correction (simple moyenne utilisée avant 2021)
 efficacite_moyenne <-
-    N %>% 
-    group_by(saison, position) %>%
-    left_join(corr) %>%
-    summarize(E0=mean(E), E=sum(E*coef)/sum(coef), .groups="drop")
+    N |> 
+    group_by(saison, position) |>
+    left_join(corr) |>
+    summarize(E0=mean(E), E=sum(E*coef)/sum(coef), .groups="drop") 
 save(efficacite_moyenne, file=str_c(datawdy,"efficacite_moyenne.Rdata"))
 #load(file=str_c(datawdy,"efficacite_moyenne.Rdata"))
 options(encoding = "UTF-8")
@@ -4216,10 +4276,10 @@ centers <- tapply(dddp$psf_l_cm,dddp$taille_cm,mean)
 
 # Calcul des effectifs et des effectifs "supplémentaires" créés par la correction d'efficacité
 # je n'utilise par N et Ncor car là je n'ai plus le détail des tailles individuelles pour les histogrammes
-EFT <- N %>% group_by(saison, taille_cm) %>% 
+EFT <- N |> group_by(saison, taille_cm) |> 
     summarize(coeff=sum(Ncor)/sum(N), .groups="drop") 
 # calcul de la taille moyenne au sein de chaque classe de taille par année
-#TM <- dddp %>% group_by(saison,taille_cm) %>% summarize(center=mean(psf_l_cm))
+#TM <- dddp |> group_by(saison,taille_cm) |> summarize(center=mean(psf_l_cm))
 #EFT <- left_join(EFT,TM)
 
 #ggplot(EFT) + 
@@ -4229,19 +4289,19 @@ EFT <- N %>% group_by(saison, taille_cm) %>%
 #######################
 # structure en taille corrigée
 #######################
-C <- dddp %>% 
-    select(psf_l_cm,  saison) %>%
-    split( ~ saison) %>%
-    #map( ~ max(x=.x$psf_l_cm))
-    map(~hist(x=.x$psf_l_cm,plot=FALSE,breaks=c(20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,130,140))) %>%
+C <- dddp |> 
+    select(psf_l_cm,  saison) |>
+    split( ~ saison) |>
+    #map( ~ min(x=.x$psf_l_cm))
+    map(~hist(x=.x$psf_l_cm,plot=FALSE,breaks=c(15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,130,140))) |>
     map_dfr(c("counts"))
-C$taille <- c(20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,130) # un de moins
-C<-C %>% pivot_longer(cols=!taille, names_to="saison",values_to="N")
+C$taille <- c(15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,130) # un de moins
+C<-C |> pivot_longer(cols=!taille, names_to="saison",values_to="N")
 C$taille_cm <- cut(C$taille,c(0,45,60,80,150))
 C$taille_cm <- factor(C$taille_cm,ordered=TRUE) # sinon le join ne marche pas
 C1 <- inner_join(C, EFT,by=c("saison","taille_cm"))
 C1$Ncor <- C1$N*C1$coeff-C1$N
-C2 <- C1 %>% pivot_longer(cols=c("N","Ncor"),names_to="type",values_to="N")
+C2 <- C1 |> pivot_longer(cols=c("N","Ncor"),names_to="type",values_to="N")
 
 
 
@@ -4253,6 +4313,7 @@ ggplot(C2) +
     geom_col(aes(x=taille,y=N, fill=type)) +
     facet_wrap(~saison) + 
     scale_fill_manual(values=c(bleu_EV,turquoise_EV)) +
+    scale_x_continuous(breaks = seq(0, max(C2$taille, na.rm = TRUE), by = 20))
     labs(x="Classe de taille",
         y="Effectifs observés et corrigés de l'efficacité")
 dev.off()
@@ -4271,14 +4332,14 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 <<sexe_ratio, echo=FALSE, eval=FALSE, results=hide>>=
 
 load(file= str_c(datawdy, "C2.Rdata"))
-tbl_sexe_ratio <- C2 %>% 
-    filter(type == "Ncor") %>%
-    mutate(sexe = case_when(taille<45 ~ "male", .default = "female")) %>%
-    group_by(saison, sexe) %>%
-    summarize(N=sum(N)) %>%
-    pivot_wider(names_from ="sexe", values_from = "N") %>%
+tbl_sexe_ratio <- C2 |> 
+    filter(type == "Ncor") |>
+    mutate(sexe = case_when(taille<45 ~ "male", .default = "female")) |>
+    group_by(saison, sexe) |>
+    summarize(N=sum(N)) |>
+    pivot_wider(names_from ="sexe", values_from = "N") |>
     mutate( total = male + female,
-        prop_male = round(male /total, 2)) %>%
+        prop_male = round(male /total, 2)) |>
     rename("\\female"=female, "\\male"=male )
 
 options(encoding = "UTF-8")
@@ -4346,7 +4407,7 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 
 #Essai avec ggmosaic = bof, ne gère pas les facet_wrap et c'est ce que je voulais....
 #library(ggmosaic)
-#flights <- fly  %>%
+#flights <- fly  |>
 #		filter(!is.na(do_you_recline), !is.na(rude_to_recline))
 #
 #
@@ -4354,7 +4415,7 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 #levels(dddp$distance_m) <- c(3,6,8,10,12,14)
 #levels(dddp$taille_cm) <- c("1m", "2f45","3f60","4f80")
 #
-#(dddp %>%filter(!is.na(psf_q)) %>%
+#(dddp |>filter(!is.na(psf_q)) |>
 #			ggplot() +
 #			geom_mosaic(aes(x=product(psf_q, taille_cm, distance_m), fill = psf_q), divider = ddecker()) + 
 #			scale_fill_grey(start = 0.2, end = 0.9)+
@@ -4365,7 +4426,7 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 #			theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = .5)) + 
 #			labs(y="taille_cm", x="taille_cm - distance_m", title = "Double Decker Plot"))
 #
-#(dddp %>%filter(!is.na(psf_q)) %>%
+#(dddp |>filter(!is.na(psf_q)) |>
 # ggplot() +
 #		geom_mosaic(aes(x=product(psf_q, taille_cm, distance_m), fill = psf_q), divider = ddecker()) + 
 #		scale_fill_grey(start = 0.2, end = 0.9)+
@@ -4382,35 +4443,38 @@ save(vvv,file=str_c(datawdy,"vvv.Rdata"))
 \subsubsection{Calcul de l'efficacité}\label{par_efficacite}
 
 L'efficacité est calculée en
-fonction de la distance au didson $\delta$, de la position vanne ou volet ($k$), 
-et de la taille des anguilles $\tau$ (Formule \ref{eq_efficacite3}).
-Toutes les variables sont traitées comme des facteurs qualitatifs. L'efficacité
-est ensuite calculée à l'aide d'un modèle linéaire généralisé binomial (Formule \ref{eq_efficacite31}).
+fonction de la distance au sonar $\delta$, de la position vanne ou volet ($k$), 
+et de la taille des anguilles $\tau$ et de la saison $s$ (Formule
+\ref{eq_efficacite3}). Les effets saison et sonar sont confondus, donc l'effet
+du sonar ne peut pas être testé. Toutes les variables sont traitées comme des
+facteurs qualitatifs.
+L'efficacité est ensuite calculée à l'aide d'un modèle linéaire généralisé binomial (Formule \ref{eq_efficacite31}).
 Le modèle retenu cette année est plus complexe que le modèle de 2021-2022. Il
-s'écrit $\delta + \tau + k + saison + \delta*\tau*k$. Il retient toutes les
+s'écrit $\delta + \tau + k + s + \delta*\tau*k$. Il retient toutes les
 interactions : entre la taille, la distance et la position ($\delta*\tau*k$) là
 où le modèle de 2021-2022 ne retenait que l'interaction $\delta*\tau$)
 (Figure \ref{aovefficacite}, Tableau \ref{tab_aovefficacite}).
 En d'autres termes, en plus d'un effet direct de la taille pour l'efficacité, 
 la réponse en fonction de la distance dépend de la taille et de la position du
-didson.
+sonar.
 %=====================================================================
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.45\textwidth]{2026/aovefficacite}
   \caption[AOV efficacité]{Prédictions et résidus de la modélisation linéaire
-  de l'efficacité du didson, en fonction de la taille, de la distance au
+  de l'efficacité des sonars, en fonction de la taille, de la distance au
   didson, pour les deux positions du sonar (volet et vanne), et en fonction de
   la saison (avec une classe particulière pour les premières années où le didson
   a alterné son acquisition entre des distances de 2-12m et 5-15m).
   Attention, il existe en plus une interaction entre la taille, la distance et
   la position, cet effet est pris en compte dans le modèle mais ignoré dans la
-  représentation graphique.}
+  représentation graphique. Les données aris correspondent à la dernière
+  saison.}
   \label{aovefficacite}
 \end{figure}
 %=====================================================================
 Pour l'ensemble des années, les diminutions d'effectifs en fonction de la
-distance au didson sont résumées en Figure \ref{nombre_taille_distance},  
+distance au sonar sont résumées en Figure \ref{nombre_taille_distance},  
 les efficacités sont calculées
 en Figure \ref{efficacite}, et les nombres corrigés issus du recalcul sont
 présentés en Figures \ref{efficacite} et \ref{Ncor}
@@ -4473,7 +4537,7 @@ print(g)
 dev.off()
 
 pdf(file=str_c(imgwdy,"horaires.pdf"),width=7,height=7)
-g <- dddee %>% filter(dsf_season==saison)%>%
+g <- dddee |> filter(dsf_season==saison)|>
     ggplot()+
     geom_rect(aes(xmin=xmin,xmax=xmax,ymin=Hdeb,ymax=Hfin,fill=Hdeb))+
     scale_fill_gradient2("heure",low = bleu_EV, mid = "#D4D4FA", high ="#380071" ,midpoint=12,space = "Lab")+
@@ -4557,8 +4621,8 @@ png(file=str_c(imgwdy,"fonctionnement_journuit_barrage.png"), width=15,height=10
 dddeef$ouverture_barrage <- "ferme"
 dddeef$ouverture_barrage[dddeef$volet4] <- "volet (surface)"
 dddeef$ouverture_barrage[dddeef$vanne4] <- "vanne (fond)"
-dddeef %>% filter(!is.na(ouverture_barrage)) %>%
-    group_by(hour,nuit,ouverture_barrage) %>% summarize(count=sum(count)) %>% 
+dddeef |> filter(!is.na(ouverture_barrage)) |>
+    group_by(hour,nuit,ouverture_barrage) |> summarize(count=sum(count)) |> 
     ggplot(aes(x = hour, fill = nuit)) + 
     geom_histogram(aes(y=count),breaks = seq(0,24), width = 1, colour = "grey20",stat="identity") +
     coord_polar(start = 0) +
@@ -4623,24 +4687,24 @@ dev.off()
 # Effectifs corrigés des ouvertures de vanne
 # dddeef pour tableaux avec les jours complets
 require(dplyr)
-nhours <- dddeef%>%dplyr::select(hour)%>%distinct()%>%nrow()
+nhours <- dddeef|>dplyr::select(hour)|>distinct()|>nrow()
 
 
 # proportion des suivis effectués par rapport à l'ensemble, calculés par heure 
 # (si tous les suivis sont également répartis on obtient 1/24 donc on multiplie par 24
-dat_h_fulldays  <-  dddeef %>% 
-    dplyr::select(count,hour,neel)%>%
-    group_by(hour)%>%
-    dplyr::summarize(nb_suivi_h=dplyr::n(),n=sum(neel,na.rm=TRUE))%>%
-    ungroup()%>%
-    mutate(nb_suivi_h=24*nb_suivi_h/sum(nb_suivi_h))%>%
-    mutate(ncor=n/nb_suivi_h)%>%
+dat_h_fulldays  <-  dddeef |> 
+    dplyr::select(count,hour,neel)|>
+    group_by(hour)|>
+    dplyr::summarize(nb_suivi_h=dplyr::n(),n=sum(neel,na.rm=TRUE))|>
+    ungroup()|>
+    mutate(nb_suivi_h=24*nb_suivi_h/sum(nb_suivi_h))|>
+    mutate(ncor=n/nb_suivi_h)|>
     select(-nb_suivi_h)
 
-dat_h_all <- d3e2j %>% 
-    dplyr::select(count,hour,neel)%>%
-    dplyr::group_by(hour)%>%
-    summarize(nday=sum(neel,na.rm=TRUE))%>%
+dat_h_all <- d3e2j |> 
+    dplyr::select(count,hour,neel)|>
+    dplyr::group_by(hour)|>
+    summarize(nday=sum(neel,na.rm=TRUE))|>
     ungroup()
 
 dat_h <- full_join(dat_h_fulldays, dat_h_all)
@@ -4657,11 +4721,11 @@ dat_h<-dat_h[,-1]
 options(encoding = "UTF-8")
 xdat_h<-xtable(dat_h,
     label="repartition_horaire",
-    caption=c(str_c("Répartition horaire des anguilles détectées au didson, 
+    caption=c(str_c("Répartition horaire des anguilles détectées par le sonar, 
                 nuit= suivi ",njoursuivi," jours toute la saison entre 18h et 9h,
                 24 h=répartition pour les ",length(fulldays)," jours de suivi complet,
                 24 h cor= idem mais valeurs corrigées des ouvertures de vannes."),"Répartition
-            horaire des anguilles détectées au didson."),
+            horaire des anguilles détectées par le sonar."),
     digits=0
 )
 print(xdat_h,file=str_c(tabwdy,"repartition_horaire.tex"),
@@ -5021,7 +5085,7 @@ des anguilles est estimé à \num{\Sexpr{round(vvv$mean_weight)}}g.
   \label{structure_taille}
 \end{figure}
 La proportion de mâles correspond à la proportion d'anguilles observée
-au droit du didson. Elle est calculée en utilisant une limite de taille entre
+au droit du sonar. Elle est calculée en utilisant une limite de taille entre
 les mâles et les femelles à 450 mm \citep{acou_estimation_2010}.
  Les chiffres  montrent une diminution puis une réaugmentation de
  la proportion de mâles. La proportion diffère en fonction de la méthode
@@ -5030,9 +5094,9 @@ les mâles et les femelles à 450 mm \citep{acou_estimation_2010}.
 Elle ne correspond pas à la proportion de mâles ayant franchi le barrage.
 Pour obtenir cette dernière, il faudrait calculer séparément les flux
 migratoires par classe de taille car lors des grandes crues d'hiver, la
-proportion d'anguilles se présentant au droit du didson diminue - les anguilles
+proportion d'anguilles se présentant au droit du sonar diminue - les anguilles
 franchissent le barrage par toutes les vannes en grande ouverture et ont peu de
-chance de se retrouver au droit du didson.
+chance de se retrouver au droit du sonar.
 
 \input{../table/2026/tab_prop_male.tex}
 
@@ -5278,7 +5342,7 @@ dévalaison 2025--2026. }}
 #dj.all$saison <- str_c(dj.all$year-1,"-",dj.all$year)
 #dj.all$saison[dj.all$month>6]<-str_c(dj.all$year,"-",dj.all$year+1)[dj.all$month>6]
 ## Jour avec didson bien positionné ?
-#dj.all.odot <- dj.all %>% 
+#dj.all.odot <- dj.all |> 
 #		dplyr::filter(type=="odots") 
 
 
@@ -5320,7 +5384,7 @@ nrow(Dj)
 attr(D0$dsf_timeinit, "tzone") <- "UTC"
 attr(D0$dsf_timeend, "tzone") <- "UTC"
 # données journalières par 30 minutes issues de d3ej
-D0 <- D0 %>% mutate(
+D0 <- D0 |> mutate(
     year = year(date),
     month = month(date), # mois existe mais c'est un ordered factor
     H = strftime(dsf_timeinit,format="%H", tz ="UTC"),
@@ -5338,7 +5402,7 @@ D0 <- D0 %>% mutate(
 
 
 # Generate a full sequence of dates
-years <- 2012:2024 
+years <- 2012:CY 
 
 #Dj0 <- data.frame(date =  do.call(c, lapply(years, function(y) {
 #  seq(
@@ -5348,7 +5412,7 @@ years <- 2012:2024
 #  )
 #})))
 
-Dj <- #Dj0 |> left_join(Dj) %>% 
+Dj <- #Dj0 |> left_join(Dj) |> 
     Dj |>
     mutate(
         year = year(date),
@@ -5373,22 +5437,22 @@ stopifnot(sum(duplicated(paste(Dj$ndays,Dj$dsf_season)))==0)
 #Dj[Dj$ndays%in%duplicated_ndays & Dj$dsf_season %in%duplicated_seasons,] 
 
 # 1 september 
-D0 <- D0 %>% 
-    select(-leap_year) %>%
+D0 <- D0 |> 
+    select(-leap_year) |>
     # here we want to know if a year is following a leap_year (annee bissextile)
     # so we compile a table with column season and defining if leap_year (true and false)
     # and the use lag to get the value from the previous season.
     # we want a year that follows a leap year to start at 123 (not 122)
     # because otherwise we have two 122
     inner_join(
-        D0 %>%  
-            select(leap_year,dsf_season) %>%
-            group_by(dsf_season) %>%
+        D0 |>  
+            select(leap_year,dsf_season) |>
+            group_by(dsf_season) |>
             summarize(leap_year=first(leap_year)),
-        by="dsf_season") %>%
-    mutate(duree = pmin(30,duree)) %>%
-    rename(hourm0=hourm)  %>%
-    mutate(hourm = case_when(hourm0<=9~ hourm0+7, hourm0>9~hourm0-17)) %>% # à 18h00 il est 1 h et à 1 h il est 8h (1+7)
+        by="dsf_season") |>
+    mutate(duree = pmin(30,duree)) |>
+    rename(hourm0=hourm)  |>
+    mutate(hourm = case_when(hourm0<=9~ hourm0+7, hourm0>9~hourm0-17)) |> # à 18h00 il est 1 h et à 1 h il est 8h (1+7)
     # on a d3ej <-    subset(ddde, (hour > 17 | hour <= 9) & !is.na(ddde$date))
     mutate(
     ndays = case_when(day<200 & !leap_year ~ day + 365,
@@ -5423,8 +5487,8 @@ D0$indexOKex3[is.na(D0$indexOKex3)] <- FALSE
 # Jointure avec les efficacites -------------------------
 
 D1 <- left_join(D0,
-    efficacite_moyenne %>%
-        mutate(position=recode(position,"vanne"="f","volet"="s")) %>%
+    efficacite_moyenne |>
+        mutate(position=recode(position,"vanne"="f","volet"="s")) |>
         rename(dsf_position=position, dsf_season=saison),
     by=c("dsf_position","dsf_season"))
 D1 <- D1[order(D1$dsf_timeinit),]
@@ -5433,10 +5497,10 @@ D1 <- D1[order(D1$dsf_timeinit),]
 # calculs d'effectifs au barrage ------------------------
 
 # nombre observés au droit du didson corrigés de l'efficacité
-D2 <- D1 %>% 
+D2 <- D1 |> 
     mutate (
         rho = 30/as.numeric(duree),			
-        Nprimo4 = rowSums(.[c("drr_eelplus","drr_eelminus")],na.rm=TRUE),
+        Nprimo4 = rowSums(pick(drr_eelplus,drr_eelminus),na.rm=TRUE),
         No4 = Nprimo4*rho/E,
         N4 = No4/psurface,
         N = N4/pvol4
@@ -5491,8 +5555,8 @@ D2$ex3 <- as.numeric((D2$ex==3 |D2$ex==0) & D2$volbarrage30>0)
 # on fait un join à la fin pour tout regrouper
 
 
-D2j <- dplyr::select(D2, date, ndays,N, indexOK, dsf_position, dsf_season) %>%
-    dplyr::group_by(date,ndays,dsf_season) %>%
+D2j <- dplyr::select(D2, date, ndays,N, indexOK, dsf_position, dsf_season) |>
+    dplyr::group_by(date,ndays,dsf_season) |>
     dplyr::summarize(nOK=sum(indexOK),
         pos_s=sum(dsf_position=="s")/dplyr::n(),
         pos_f=sum(dsf_position=="f")/dplyr::n(),
@@ -5501,21 +5565,21 @@ D2j <- dplyr::select(D2, date, ndays,N, indexOK, dsf_position, dsf_season) %>%
 
 
 # D3j groupe par jour et par position bonne ou mauvaise
-D3j <- D2 %>% 
-    dplyr::select(dsf_season, ndays, N, indexOK, volbarrage30) %>%
-    dplyr::group_by(dsf_season,  ndays,indexOK) %>%
+D3j <- D2 |> 
+    dplyr::select(dsf_season, ndays, N, indexOK, volbarrage30) |>
+    dplyr::group_by(dsf_season,  ndays,indexOK) |>
     dplyr::summarize(N = sum(N, na.rm=TRUE),
         nb = dplyr::n(),
         vol = sum(volbarrage30), .groups="drop")
-D3j0 <- dplyr::filter(D3j,indexOK)  %>% select(-indexOK) # bien positionné
-D3j1 <- dplyr::filter(D3j,!indexOK) %>% select(-indexOK)# mal positionné
+D3j0 <- dplyr::filter(D3j,indexOK)  |> select(-indexOK) # bien positionné
+D3j1 <- dplyr::filter(D3j,!indexOK) |> select(-indexOK)# mal positionné
 
 
 
 # on cree un tableau avec le nombre de fichiers bien positionné et le nb mal 
 # positionnés en parallèle
 # par jour je garde la date (meme si ça semble redondant) car il y a plus loin des valeurs manquantes dans Dj
-D4j <- full_join(D3j1,D3j0,by=c("ndays","dsf_season"),suffix = c(".1", ".0")) %>%
+D4j <- full_join(D3j1,D3j0,by=c("ndays","dsf_season"),suffix = c(".1", ".0")) |>
     arrange(dsf_season,ndays)
 #colnames(D4j)
 stopifnot(nrow(D4j)==nrow(D2j))
@@ -5524,7 +5588,7 @@ stopifnot(nrow(D4j)==nrow(D2j))
 
 # On ramène dans ce tableau, les données journalières de débit.
 D5j <- left_join(Dj, D4j,  by= c("ndays", "dsf_season"))
-D5j <- left_join(D5j, D2j %>% select(-N, -date), by=c("ndays", "dsf_season")) # compte les périodes fls et fond sur surface
+D5j <- left_join(D5j, D2j |> select(-N, -date), by=c("ndays", "dsf_season")) # compte les périodes fls et fond sur surface
 stopifnot(sum(duplicated(paste(D5j$ndays,D5j$dsf_season)))==0)
 #D5j[duplicated(paste(D5j$ndays,D5j$dsf_season)),]
 
@@ -5593,22 +5657,22 @@ D5j$N <- D5j$N.0 + D5j$N.1
 
 D5j$deb_qtotalj[is.na(D5j$deb_qtotalj)]<-0
 
-D6j <- D5j %>%
+D6j <- D5j |>
 
     
     mutate(delta_1d=deb_qtotalj-lag(deb_qtotalj)
     )
 
-cumsum. <- function(data) cumsum(data$deb_qtotalj)
+cumsum. <- function(data) cumsum(data$deb_qtotalj*24*3600*10^-6)
 # delta_3d et delta_7d compiled by Nils
 delta_3d. <- function(data) zoo::rollapply(data$delta_1d, 3, sum, partial=TRUE) # partial pour avoir la meme longueur
 delta_7d. <- function(data) zoo::rollapply(data$delta_1d, 7, sum, partial=TRUE)
 # delta 3 et delta 7 ont des longueurs differentes
-D7j <- D6j %>% group_by(dsf_season) %>% nest() %>%
+D7j <- D6j |> group_by(dsf_season) |> nest() |>
     mutate(cumflow=map(data,cumsum.),
         delta_3d=map(data,delta_3d.),
-        delta_7d=map(data,delta_7d.)) %>%				
-    unnest(cols = c(data, cumflow,delta_3d,delta_7d)) %>% ungroup() 
+        delta_7d=map(data,delta_7d.)) |>				
+    unnest(cols = c(data, cumflow,delta_3d,delta_7d)) |> ungroup() 
 D7j$dsf_season <- as.factor(D7j$dsf_season)
 D7j$month <- as.factor(D7j$month)
 
@@ -5820,16 +5884,35 @@ D7j[p1,"N.2"] <- D7j[p1,"pred"]
 #D7j <- D7j |> select(-maxmy)
 
 
-
+datplot <- D7j |> 
+    select(-N) |> 
+    pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) |>
+    group_by(dsf_season,type) |> 
+    summarize(N=sum(N,na.rm=TRUE), .groups="drop")
+    
+    
+library(ggpattern)  
 png(filename=str_c(imgwdy,"N_interannuel.png"),width = 8, height = 8, units = 'in', res = 300)
-D7j %>% 
-    select(-N) %>% 
-    pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) %>%
-    group_by(dsf_season,type) %>% 
-    summarize(N=sum(N,na.rm=TRUE), .groups="drop")%>%
+datplot |>
     ggplot() +
     geom_col(aes(x=dsf_season,y=N,fill=type),position = "stack") +
+    geom_col_pattern(
+        data = datplot|>
+            dplyr::filter(
+                dsf_season == "2025-2026",
+                      
+            ),
+        aes(x=dsf_season,y=N,fill=type),
+        pattern = "stripe",
+        pattern_fill = "grey60",
+        pattern_colour = "grey60",
+        pattern_angle = 45,
+        pattern_density = 0.15,
+        pattern_spacing = 0.03,       
+        inherit.aes = FALSE,
+        show.legend = FALSE
+    ) +    
     xlab("saison") +
     scale_fill_manual(values=c(jaune_EV,orange_EV,turquoise_EV),
         labels = c("N(+)", "N(x)", "N(.)"))+
@@ -5857,36 +5940,36 @@ load(file=str_c(datawdy,"D2D7j.Rdata"))
 # numbers for report
 
 # ci dessous vérification de la cohérence des chiffres
-D7j %>% select(-N) %>% pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) %>%
-    group_by(dsf_season,type) %>% 
-    summarize(N=sum(N,na.rm=TRUE), .groups="drop")%>%
+D7j |> select(-N) |> pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) |>
+    group_by(dsf_season,type) |> 
+    summarize(N=sum(N,na.rm=TRUE), .groups="drop")|>
     pivot_wider(names_from=type, values_from=N)
 
 # Dans D4j on a pas encore divisé par muinv pour corriger l'effet jour / nuit
-D4j  %>% select(starts_with("N."),dsf_season) %>%
-    pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) %>%
-    group_by(dsf_season,type) %>% 
-    summarize(N=sum(N,na.rm=TRUE), .groups="drop")%>%
+D4j  |> select(starts_with("N."),dsf_season) |>
+    pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    mutate(type=factor(type,levels=c("N.2","N.1","N.0"))) |>
+    group_by(dsf_season,type) |> 
+    summarize(N=sum(N,na.rm=TRUE), .groups="drop")|>
     pivot_wider(names_from=type, values_from=N)
 
-D2j  %>%     
-    group_by(dsf_season) %>% 
+D2j  |>     
+    group_by(dsf_season) |> 
     summarize(N=sum(N,na.rm=TRUE), .groups="drop")
 
-D2  %>% select (N, dsf_season, ex, volbarrage30, indexOK, vol4) %>%   
-    filter(ex==1 & volbarrage30>0)  %>%  
+D2  |> select (N, dsf_season, ex, volbarrage30, indexOK, vol4) |>   
+    filter(ex==1 & volbarrage30>0)  |>  
     mutate(N = case_when(indexOK==0~0, TRUE ~N),
-        N = case_when(vol4==0~0, TRUE ~N)) %>%            
-    group_by(dsf_season) %>% 
+        N = case_when(vol4==0~0, TRUE ~N)) |>            
+    group_by(dsf_season) |> 
     summarize(N=sum(N/muinv,na.rm=TRUE), .groups="drop") 
 
 
 
 # Calculs pour les détections ou le didson est bien positionné ---------------------
 D2$exvol <- as.numeric(D2$ex==1 & D2$volbarrage30>0)
-Dok <- D2 %>% dplyr::filter(exvol==1) %>% select(-exvol)
+Dok <- D2 |> dplyr::filter(exvol==1) |> select(-exvol)
 
 # Quelques extrapolations en divisant par zéro, correspond
 # à l'ouverture de la vanne, ouverture très faible, dans la fonction de calcul
@@ -5902,7 +5985,7 @@ if (sum(is.infinite(Dok$N))>0){
   Dok[is.infinite(Dok$N),"N"]<-NA 
 }
 
-res.0 <- Dok %>% group_by(dsf_season) %>% 
+res.0 <- Dok |> group_by(dsf_season) |> 
     summarize(
         # Detections dans le champ de détection avant correction de l'efficacité
         Nprimo4ok = sum(Nprimo4,na.rm=TRUE),
@@ -5915,14 +5998,14 @@ res.0 <- Dok %>% group_by(dsf_season) %>%
         # suivi de la migration (ok)
         Nok = sum(N,na.rm=TRUE)/muinv,
         .groups="drop"
-    )%>% mutate(position="$\\sum\\odot$")%>% select("Saison"=dsf_season,
+    )|> mutate(position="$\\sum\\odot$")|> select("Saison"=dsf_season,
         "type"=position,
         "$N'_{o4}$"=Nprimo4ok,
         "$N_{o4}$"=No4ok,
         "$N_{4}$"=N4ok,	
         "$N$"=Nok) 
 
-res.0_pos <- Dok %>% group_by(dsf_season, position) %>% 
+res.0_pos <- Dok |> group_by(dsf_season, position) |> 
     summarize(
         # Detections dans le champ de détection avant correction de l'efficacité
         Nprimo4ok = sum(Nprimo4,na.rm=TRUE),
@@ -5935,8 +6018,8 @@ res.0_pos <- Dok %>% group_by(dsf_season, position) %>%
         # suivi de la migration (ok)
         Nok = sum(N,na.rm=TRUE)/muinv,
         .groups="drop"
-    )	%>% 
-    mutate("type"=str_c(position,"$\\odot$")) %>% 
+    )	|> 
+    mutate("type"=str_c(position,"$\\odot$")) |> 
     select("Saison"=dsf_season,
         type,
         "$N'_{o4}$"=Nprimo4ok,
@@ -5950,29 +6033,29 @@ stopifnot(all(round(tapply(Dok$N, Dok$dsf_season,sum, na.rm=TRUE) / tapply(D7j$N
 
 
 
-res.1 <-  D7j %>% select(-N) %>% pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    select(dsf_season,type,N) %>%
-    group_by(dsf_season,type) %>% 
-    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop")%>%
-    filter(type=="N.1") %>%
-    select("Saison"=dsf_season,	N) %>%
-    rename('$N$'=N) %>%
+res.1 <-  D7j |> select(-N) |> pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    select(dsf_season,type,N) |>
+    group_by(dsf_season,type) |> 
+    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop")|>
+    filter(type=="N.1") |>
+    select("Saison"=dsf_season,	N) |>
+    rename('$N$'=N) |>
     mutate(type="$\\otimes$(?)","$N'_{o4}$"=NA,"$N_{o4}$"=NA,"$N_{4}$"=NA) 
 
-res.2 <-  D7j %>% select(-N) %>% pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    group_by(dsf_season,type) %>% 
-    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop") %>%
-    filter(type=="N.2") %>%
-    select("Saison"=dsf_season,	N) %>%
-    rename('$N$'=N) %>%
+res.2 <-  D7j |> select(-N) |> pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    group_by(dsf_season,type) |> 
+    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop") |>
+    filter(type=="N.2") |>
+    select("Saison"=dsf_season,	N) |>
+    rename('$N$'=N) |>
     mutate(type="$\\oplus$(?)","$N'_{o4}$"=NA,"$N_{o4}$"=NA,"$N_{4}$"=NA) 		
 # tous
-res.t <-  D7j %>% select(-N) %>% pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") %>%
-    select(dsf_season,type,N) %>%
-    group_by(dsf_season) %>% 
-    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop") %>% 
-    select("Saison"=dsf_season,	N) %>%
-    rename('$N$'=N) %>%
+res.t <-  D7j |> select(-N) |> pivot_longer(cols=starts_with("N."),names_to="type",values_to="N") |>
+    select(dsf_season,type,N) |>
+    group_by(dsf_season) |> 
+    summarize(N=round(sum(N,na.rm=TRUE)), .groups="drop") |> 
+    select("Saison"=dsf_season,	N) |>
+    rename('$N$'=N) |>
     mutate(type="$\\sum\\odot\\otimes\\oplus$(?)","$N'_{o4}$"=NA,"$N_{o4}$"=NA,"$N_{4}$"=NA) 			
 
 
@@ -5981,21 +6064,21 @@ res <- bind_rows(res.0,
     res.1,
     res.2,
     res.t) 
-res <- res %>%
+res <- res |>
     mutate(ma. = match(res$type,c("s$\\odot$","f3$\\odot$","f5$\\odot$","sl$\\odot$","$\\sum\\odot$",
-                "$\\otimes$(?)","$\\oplus$(?)","$\\sum\\odot\\otimes\\oplus$(?)"))) %>%
-    arrange(Saison, ma.) %>%
+                "$\\otimes$(?)","$\\oplus$(?)","$\\sum\\odot\\otimes\\oplus$(?)"))) |>
+    arrange(Saison, ma.) |>
     mutate(ma.=1:n()) # re arranging, as I will drop seasons
 
 
 
 # group rows for longtable
 final <- bind_rows(
-        res %>% filter(type=="s$\\odot$") %>% mutate("Saison"=paste0("\\multirow{7}{*}{",Saison,"}")),
-        res %>% filter(type!="s$\\odot$") %>% mutate("Saison"="")
-    )	%>%
-    arrange(ma.) %>%
-    select(-ma.) %>%
+        res |> filter(type=="s$\\odot$") |> mutate("Saison"=paste0("\\multirow{7}{*}{",Saison,"}")),
+        res |> filter(type!="s$\\odot$") |> mutate("Saison"="")
+    )	|>
+    arrange(ma.) |>
+    select(-ma.) |>
     mutate_if(is.numeric,round)
 
 
@@ -6057,25 +6140,25 @@ vvv$Nprim04all <- sum(colSums(ddde[,c("drr_eelplus","drr_eelminus")],na.rm=TRUE)
 vvv$Nprim04CY <- sum(colSums(ddde[ddde$dsf_season==saison,c("drr_eelplus","drr_eelminus")],na.rm=TRUE)) # 1655 (2024)
 vvv$Nprim04CY19_8 <- round(sum(colSums(d3ej[d3ej$dsf_season==saison,c("drr_eelplus","drr_eelminus")],na.rm=TRUE)))
 vvv$Nprim04all19_8 <- round(sum(colSums(d3ej[,c("drr_eelplus","drr_eelminus")],na.rm=TRUE)))
-vvv$number.odot.all <- D7j %>% filter(!is.na(N.0)) %>%group_by(dsf_season) %>% summarize(N=n())
-vvv$number.odot <-  round(vvv$number.odot.all[vvv$number.odot.all$dsf_season==saison, "N"]) %>% pull()
-vvv$number.otimes.all <- D7j %>% filter(!is.na(N.1)) %>%group_by(dsf_season) %>% summarize(N=n())
-vvv$number.otimes <-  round(vvv$number.otimes.all[vvv$number.otimes.all$dsf_season==saison, "N"]) %>% pull()
-vvv$Nprim04.odot <- res %>% filter(Saison==saison & type =="$\\sum\\odot$") %>% pull("$N'_{o4}$") %>% round()
-vvv$Nprim04.odot.all <- res %>% filter(type =="$\\sum\\odot$") %>% pull("$N'_{o4}$") %>% round()
+vvv$number.odot.all <- D7j |> filter(!is.na(N.0)) |>group_by(dsf_season) |> summarize(N=n())
+vvv$number.odot <-  round(vvv$number.odot.all[vvv$number.odot.all$dsf_season==saison, "N"]) |> pull()
+vvv$number.otimes.all <- D7j |> filter(!is.na(N.1)) |>group_by(dsf_season) |> summarize(N=n())
+vvv$number.otimes <-  round(vvv$number.otimes.all[vvv$number.otimes.all$dsf_season==saison, "N"]) |> pull()
+vvv$Nprim04.odot <- res |> filter(Saison==saison & type =="$\\sum\\odot$") |> pull("$N'_{o4}$") |> round()
+vvv$Nprim04.odot.all <- res |> filter(type =="$\\sum\\odot$") |> pull("$N'_{o4}$") |> round()
 
-vvv$N.otimes <- res %>% filter(Saison==saison & type =="$\\otimes$(?)") %>% pull("$N$") %>% round()
-vvv$N.oplus <- res %>% filter(Saison==saison & type =="$\\oplus$(?)") %>% pull("$N$") %>% round()
-vvv$N.odot <- res %>% filter(Saison==saison & type =="$\\sum\\odot$") %>% pull("$N$") %>% round()
-vvv$N <- res %>% filter(Saison==saison & type =="$\\sum\\odot\\otimes\\oplus$(?)") %>% pull("$N$") %>% round()
+vvv$N.otimes <- res |> filter(Saison==saison & type =="$\\otimes$(?)") |> pull("$N$") |> round()
+vvv$N.oplus <- res |> filter(Saison==saison & type =="$\\oplus$(?)") |> pull("$N$") |> round()
+vvv$N.odot <- res |> filter(Saison==saison & type =="$\\sum\\odot$") |> pull("$N$") |> round()
+vvv$N <- res |> filter(Saison==saison & type =="$\\sum\\odot\\otimes\\oplus$(?)") |> pull("$N$") |> round()
 vvv$total_weight <- round(vvv$mean_weight*vvv$N/10^6,1)
 vvv$kg_per_ha <- vvv$total_weight*1000/(120.64*100)  # kg/ha
 
 # p1  correspond à is.na(D7j$N) = jours sans N, on regroupe avec D7j pour avoir les saisons
-vvv$number.missingday.all <-  cbind(D7j, p1) %>% group_by(dsf_season) %>% summarize(N=sum(p1))
-vvv$number.missingday <-  round(vvv$number.missingday.all[vvv$number.missingday.all$dsf_season==saison, "N"]) %>% pull()
+vvv$number.missingday.all <-  cbind(D7j, p1) |> group_by(dsf_season) |> summarize(N=sum(p1))
+vvv$number.missingday <-  round(vvv$number.missingday.all[vvv$number.missingday.all$dsf_season==saison, "N"]) |> pull()
 
-save(vvv,file=str_c(datawdy,"vvv.Rdata"))
+save(vvv,file=str_cdatawdy,"vvv.Rdata")
 
 @
 
@@ -6456,8 +6539,10 @@ Pour l'ensemble de la période de suivi depuis 2012, cet
 effectif correspond à $\sum_{saison}N_{obs}$
 = \num{\Sexpr{round(vvv$Nprim04all)}} anguilles argentées. Il y a plus de
 lectures d'anguilles disponibles dans la base, mais lorsque 
-plusieurs lectures existent pour un même fichier, celui correspondant au
-meilleur filtre (CSOT) de dépouillement est utilisé.
+plusieurs lectures existent pour un même fichier, un choix est effectué en
+utilisant soit le meilleur filtre (CSOT) de dépouillement (pour la
+majorité des fichiers didson), ou en fonction du dernier lecteur
+pour les fichiers Aris.
 Ce nombre diminue à
 \num{\Sexpr{vvv$Nprim04CY19_8}}
 ($\sum_{saison}N_{obs(18h-8h)}$ = \num{\Sexpr{vvv$Nprim04all19_8}}) anguilles
@@ -6510,9 +6595,9 @@ journalier (Formule \ref{eq_mu}).
 ##colnames(dj) <- c("$nb(\\otimes$","$nb\\odot$","$\\sum_d(N\\odot)$","$\\sum_d(\\hat{P}(N)\\otimes$")
 
 
-dj <- D7j  %>% 
-    select("dsf_season","date","N.0","N.1","N.2","deb_qtotalj")  %>% 
-    rename("odot"="N.0","otimes"="N.1", "oplus"="N.2","Q"="deb_qtotalj", "date"="date") %>%		
+dj <- D7j  |> 
+    select("dsf_season","date","N.0","N.1","N.2","deb_qtotalj")  |> 
+    rename("odot"="N.0","otimes"="N.1", "oplus"="N.2","Q"="deb_qtotalj", "date"="date") |>		
     melt(id.vars=c("dsf_season","date","Q"),
         variable.name="type",
         value.name="N")
@@ -6522,8 +6607,8 @@ dj <- D7j  %>%
 dj$type <- factor(dj$type, levels=rev(levels(dj$type)))
 
 pdf(file=str_c(imgwdy,"fig_effectif.pdf"),width=7,height=7)
-dj %>% 
-    filter(dsf_season == saison) %>% 
+dj |> 
+    filter(dsf_season == saison) |> 
     ggplot( aes(x=date, y=N, fill=type)) +
     ylab(expression(N~"&"~10*debit~m^3*s^-1)) +
     xlab(str_c("date (saison ", CY-1,"-",CY,")")) +
@@ -6542,8 +6627,8 @@ save(dj,file=str_c(datawdy,"dj.Rdata"))
 
 for (saison in unique(dj$dsf_season)){
   png(file=str_c(imgwdy,"fig_effectif_",saison,".png"), width = 29.7, height = 21, units = 'cm', res = 300)
-  p <- dj %>% 
-      filter(dsf_season == saison) %>% 
+  p <- dj |> 
+      filter(dsf_season == saison) |> 
       ggplot( aes(x=date, y=N, fill=type)) +
       ylab(expression(N~"&"~10*debit~m^3*s^-1)) +
       xlab(str_c("date (saison ", saison, ")")) +
@@ -6559,31 +6644,31 @@ for (saison in unique(dj$dsf_season)){
 }
 
 
-effmois <- dj %>% mutate(mois = lubridate::month(dj$date, label = TRUE, abbr = TRUE, locale= Sys.getlocale("LC_TIME"))) %>%
-    group_by (dsf_season, mois ,type ) %>% 
-    summarize(effectif=sum(N, na.rm=TRUE)) %>%
-    pivot_wider(names_from=c("type"),names_prefix ="N_",values_from="effectif") %>%
+effmois <- dj |> mutate(mois = lubridate::month(dj$date, label = TRUE, abbr = TRUE, locale= Sys.getlocale("LC_TIME"))) |>
+    group_by (dsf_season, mois ,type ) |> 
+    summarize(effectif=sum(N, na.rm=TRUE)) |>
+    pivot_wider(names_from=c("type"),names_prefix ="N_",values_from="effectif") |>
     rename("Saison"="dsf_season", "$N\\odot$"=N_odot, "$N\\otimes$"=N_otimes,"$N\\oplus$"=N_oplus)
 
-effmois  <- effmois %>%
-    ungroup() %>%
-    mutate(ma. = match(as.numeric(effmois$mois),c(9,10,11,12,1,2,3,4))) %>%
-    arrange(Saison, ma.) %>%
+effmois  <- effmois |>
+    ungroup() |>
+    mutate(ma. = match(as.numeric(effmois$mois),c(9,10,11,12,1,2,3,4))) |>
+    arrange(Saison, ma.) |>
     mutate(ma.=1:n()) # re arranging, as I will drop seasons
 
 
 
 # group rows for longtable
 effmois <- bind_rows(
-        effmois %>% filter(mois=="sept"|mois=="oct" & ! Saison %in% c("2012-2013", "2015-2016")|mois=="nov" & 
-                    Saison %in% c("2017-2018","2018-2019","2022-2023")) %>% 
+        effmois |> filter(mois=="sept"|mois=="oct" & ! Saison %in% c("2012-2013", "2015-2016")|mois=="nov" & 
+                    Saison %in% c("2017-2018","2018-2019","2022-2023")) |> 
             mutate("Saison"=Saison),
-        effmois %>% filter(!(mois=="sept"|mois=="oct" & ! Saison %in% c("2012-2013", "2015-2016")|mois=="nov" & 
-                      Saison %in% c("2017-2018","2018-2019","2022-2023"))) %>%
+        effmois |> filter(!(mois=="sept"|mois=="oct" & ! Saison %in% c("2012-2013", "2015-2016")|mois=="nov" & 
+                      Saison %in% c("2017-2018","2018-2019","2022-2023"))) |>
             mutate("Saison"="")
-    )	%>%
-    arrange(ma.)%>%
-    select(-ma.)%>%
+    )	|>
+    arrange(ma.)|>
+    select(-ma.)|>
     mutate_if(is.numeric,round)
 
 options(encoding = "UTF-8")
@@ -6618,8 +6703,8 @@ print(xtaeffmois,file=str_c(tabwdy,"table_effectif_mois.tex"),
     sanitize.text.function = function(X)X
 )
 options(encoding = "native.enc")
-dj2 <- D7j  %>% 
-    select("dsf_season","date","N.0","N.1","N.2","N","deb_qtotalj","pos_f","pos_s")  %>%
+dj2 <- D7j  |> 
+    select("dsf_season","date","N.0","N.1","N.2","N","deb_qtotalj","pos_f","pos_s")  |>
     filter(dsf_season==saison)
 
 
@@ -6686,9 +6771,9 @@ dev.off()
 @
 
 La deuxième étape du calcul des effectifs correspond à la prédiction des
-migrations lorsque le didson est dans une mauvaise position ($\otimes$), c'est à
+migrations lorsque le sonar est dans une mauvaise position ($\otimes$), c'est à
 dire en surface alors que les écoulements sont au fond, et au fond alors que les
-écoulements sont en surface, ou quand le didson est en arrêt technique.
+écoulements sont en surface, ou quand le sonar est en arrêt technique.
 \footnote{Nous avons détecté une erreur dans la manière de sélectionner les
 plages disponibles, liée à une sélection de fichiers, qui conduisait à écarter de
 nombreuses lignes correspondant aux périodes de 30 minutes ou il était
@@ -6704,6 +6789,8 @@ Pour les journées manquantes au cours de la période de suivi, un modèle de ty
 Random Forest (RF) a été mis en œuvre afin d'extrapoler les effectifs en migration
 à partir des observations disponibles sur les jours voisins ($\oplus$).
 Ce modèle remplace l'approche par modèles additifs généralisés (GAM) utilisée les années précédentes.
+Compte tenu du manque des mois de janvier et février (crue majeure) les
+prédictions effectuées restent hasardeuses.
 
 Le recours aux Random Forest se justifie par plusieurs avantages méthodologiques.
 D'une part, cette approche non paramétrique est particulièrement adaptée à la
@@ -6753,8 +6840,8 @@ L'examen des  réponses des variables montre :
   \item une augmentation des effectifs de migration avec le débit (Figure~\ref{rf_predict}),
 
   \item une augmentation puis une diminution des effectifs lorsque le débit cumulé
-  depuis le début de la saison excède \SI{3000}{\meter\cubed} \TODO{300
-  M.m3 non ?}, soit environ 30 jours de petite crue,
+  depuis le début de la saison excède \SI{148}{\mega\meter\cubed} ce qui
+  correspond à 15 jours de petite crue.
 
   \item une augmentation des effectifs avec la turbidité entre 0 et
   \SI{40}{NTU}, suivie d'une stabilisation au-delà,
@@ -6784,8 +6871,8 @@ L'ensemble de ces effets agit de manière conjointe pour produire des
   dans la construction des prédictions.}
   
   Les variables les plus influentes sont (1) $ldeb\_qtotalj$, le logarithme du débit instantané, et
-  (2) $lcumflow$, le logarithme du débit cumulé depuis le début de la saison, suivies par 
-  (3) $dsf\_season$, la saison de migration, et (4) $ndays$, une tendance saisonnière commune à l'ensemble des années 
+  (2) $lcumflow$, le logarithme du débit cumulé depuis le début de la saison (\si{\mega\meter\cubed\per\day}),
+  suivies par (3) $dsf\_season$, la saison de migration, et (4) $ndays$, une tendance saisonnière commune à l'ensemble des années 
   correspondant au nombre de jours écoulés depuis le début de la saison. La turbidité (5) $enj\_turb$ présente une contribution 
   intermédiaire, tandis que les variations de débit à court terme (6–8) $delta\_1d$, $delta\_3d$ et $delta\_7d$,
   apparaissent comme des variables d'importance secondaire.
@@ -6976,7 +7063,7 @@ descendante.}
 2022--2023 & 721+(191)\\
 2023--2024 & 153+(25) \\
 2024--2025 & 37+(2) \\
-2025--2026 & *** \\
+2025--2026 & 17+(5) \\
    \hline
 \end{tabular}
 \end{table}
@@ -7101,7 +7188,7 @@ $Q_{j~max}~m^{3}s^{-1}$ débit maximum journalier,
 \num{\Sexpr{round(as.numeric(final[final$Saison=="2023-2024" & final$type=="$\\sum\\odot\\otimes\\oplus$(?)","$N$"]),0)}} & 600\\
 2024--2025 & {-} & 
 \num{\Sexpr{round(as.numeric(final[final$Saison=="2024-2025" & final$type=="$\\sum\\odot\\otimes\\oplus$(?)","$N$"]),0)}} & 1200\\
-2025--2026 & {-} & Non calculé & TODO\\
+2025--2026 & {-} & Non calculé & 1600\\
 \hline
   
 \end{tabular}
@@ -7138,7 +7225,9 @@ succession d'ouvrages entravant leur migration.
 				= effectifs extrapolés à partir de données de densité recueillies dans la
 				journée et extrapolés en fonction du ratio des débits lors des observations
 				et sans, en jaune $N\oplus$ \textcolor{jaune_EV}{\rule[-0.5mm]{0.7mm}{3mm}}
-				= effectifs extrapolés à partir d'un modèle saisonnier.				}
+				= effectifs extrapolés à partir d'un modèle saisonnier.	Les valeurs de la
+				saison 2025-2026 sont largement incertaines et donc indiquées avec des
+				hachures.}
   \label{fig_N_interannuel}
 \end{figure}
 
@@ -7155,7 +7244,7 @@ les figures correspondent aux ouvertures moyennes lors des détections (elles
 sont pondérées par les effectifs en migration). Chaque figure correspond à un des
 positionnements du didson et un type d'écoulement : volet, vanne ou fermé.  
 $\Phi$ = fonctionnement de la vanne (s = surface, f = fond, o = pas
-d'écoulement), $\beta$ = angle du didson, $h$ = hauteur du didson en côte
+d'écoulement), $\beta$ = angle du aris, $h$ = hauteur du aris en côte
 orthométrique, $O_t$ = nombre de périodes de 30 minutes, $O_t\circ$ = nombre de
 périodes de 30 minutes ayant fait l'objet d'un dépouillement, $N'_{4o}+$ =
 nombre d'anguilles observées en dévalaison, $N'_{4o}-$ = nombre d'anguilles
@@ -7164,36 +7253,36 @@ vanne et la charge sur le volet correspondent à la moyenne des hauteurs
 observées pondérée par les effectifs en migration.
 
 
-\begin{figure}[htbp]
-        \centering
-        \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode1_phi0_dids_-7.png}
-        \caption{
-                $\Phi$=\Sexpr{ppp$"periode1_phi0_dids_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode1_phi0_dids_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode1_phi0_dids_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode1_phi0_dids_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode1_phi0_dids_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode1_phi0_dids_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode1_phi0_dids_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode1_phi0_dids_-7"$date,"UTF-8")}
-                }
-                \label{periode1}
-\end{figure}
+%\begin{figure}[htbp]
+%        \centering
+%        \includegraphics[trim=35mm 40mm 25mm
+%                25mm,clip, width=0.5\textwidth]{2026/periode1_phi0_didf_-7.png}
+%        \caption{
+%                $\Phi$=\Sexpr{ppp$"periode1_phi0_didf_-7"$Phi}, 
+%                $\beta$=\Sexpr{ppp$"periode1_phi0_didf_-7"$incl}, 
+%                $h$=\Sexpr{ppp$"periode1_phi0_didf_-7"$prof}, 
+%                $O_t$=\Sexpr{ppp$"periode1_phi0_didf_-7"$N}, 
+%                $O_t\circ$=\Sexpr{ppp$"periode1_phi0_didf_-7"$Nsuivis},
+%                $N'_{4o}+$=\Sexpr{ppp$"periode1_phi0_didf_-7"$plus}, 
+%                $N'_{4o}-$=\Sexpr{ppp$"periode1_phi0_didf_-7"$minus},
+%                date= \Sexpr{iconv(ppp$"periode1_phi0_didf_-7"$date,"UTF-8")}
+%                }
+%                \label{periode1}
+%\end{figure}
 
 \begin{figure}[htbp]
         \centering
         \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode2_phis_dids_-7.png}
+                25mm,clip, width=0.5\textwidth]{2026/periode2_phif_didf_-7.png}
         \caption{
-                $\Phi$=\Sexpr{ppp$"periode2_phis_dids_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode2_phis_dids_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode2_phis_dids_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode2_phis_dids_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode2_phis_dids_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode2_phis_dids_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode2_phis_dids_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode2_phis_dids_-7"$date,"UTF-8")}
+                $\Phi$=\Sexpr{ppp$"periode2_phif_didf_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode2_phif_didf_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode2_phif_didf_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode2_phif_didf_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode2_phif_didf_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode2_phif_didf_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode2_phif_didf_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode2_phif_didf_-7"$date,"UTF-8")}
                 }
                 \label{periode2}
 \end{figure}
@@ -7202,15 +7291,15 @@ observées pondérée par les effectifs en migration.
         \centering
         \includegraphics[trim=35mm 40mm 25mm
                 25mm,clip,
-                width=0.5\textwidth]{2026/periode3_phif_dids_-7.png} \caption{
-                $\Phi$=\Sexpr{ppp$"periode3_phif_dids_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode3_phif_dids_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode3_phif_dids_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode3_phif_dids_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode3_phif_dids_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode3_phif_dids_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode3_phif_dids_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode3_phif_dids_-7"$date,"UTF-8")}
+                width=0.5\textwidth]{2026/periode3_phis_didf_-7.png} \caption{
+                $\Phi$=\Sexpr{ppp$"periode3_phis_didf_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode3_phis_didf_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode3_phis_didf_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode3_phis_didf_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode3_phis_didf_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode3_phis_didf_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode3_phis_didf_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode3_phis_didf_-7"$date,"UTF-8")}
                 }
                 \label{periode3}
 \end{figure}
@@ -7220,33 +7309,69 @@ observées pondérée par les effectifs en migration.
 \begin{figure}[htbp]
         \centering
         \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode5_phif_didf_5.png}
+                25mm,clip, width=0.5\textwidth]{2026/periode4_phi0_didf_-7.png}
         \caption{
-                $\Phi$=\Sexpr{ppp$"periode5_phif_didf_5"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode5_phif_didf_5"$incl}, 
-                $h$=\Sexpr{ppp$"periode5_phif_didf_5"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode5_phif_didf_5"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode5_phif_didf_5"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode5_phif_didf_5"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode5_phif_didf_5"$minus},
-                date= \Sexpr{iconv(ppp$"periode5_phif_didf_5"$date,"UTF-8")}               
+                $\Phi$=\Sexpr{ppp$"periode4_phi0_didf_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode4_phi0_didf_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode4_phi0_didf_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode4_phi0_didf_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode4_phi0_didf_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode4_phi0_didf_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode4_phi0_didf_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode4_phi0_didf_-7"$date,"UTF-8")}               
+               }
+                \label{periode4}
+\end{figure}
+
+
+\begin{figure}[htbp]
+        \centering
+        \includegraphics[trim=35mm 40mm 25mm
+                25mm,clip, width=0.5\textwidth]{2026/periode5_phif_didf_-7.png}
+        \caption{
+                $\Phi$=\Sexpr{ppp$"periode5_phif_didf_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode5_phif_didf_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode5_phif_didf_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode5_phif_didf_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode5_phif_didf_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode5_phif_didf_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode5_phif_didf_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode5_phif_didf_-7"$date,"UTF-8")}               
                }
                 \label{periode5}
+\end{figure}
+
+
+\begin{figure}[htbp]
+        \centering
+        \includegraphics[trim=35mm 40mm 25mm
+                25mm,clip, width=0.5\textwidth]{2026/periode6_phis_didf_-7.png}
+        \caption{
+                $\Phi$=\Sexpr{ppp$"periode6_phis_didf_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode6_phis_didf_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode6_phis_didf_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode6_phis_didf_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode6_phis_didf_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode6_phis_didf_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode6_phis_didf_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode6_phis_didf_-7"$date,"UTF-8")}               
+               }
+                \label{periode6}
 \end{figure}
 
 \begin{figure}[htbp]
         \centering
         \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode7_phif_didf_-7.png}
+                25mm,clip, width=0.5\textwidth]{2026/periode7_phis_dids_-7.png}
         \caption{
-                $\Phi$=\Sexpr{ppp$"periode7_phif_didf_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode7_phif_didf_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode7_phif_didf_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode7_phif_didf_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode7_phif_didf_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode7_phif_didf_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode7_phif_didf_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode7_phif_didf_-7"$date,"UTF-8")}               
+                $\Phi$=\Sexpr{ppp$"periode7_phis_dids_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode7_phis_dids_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode7_phis_dids_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode7_phis_dids_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode7_phis_dids_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode7_phis_dids_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode7_phis_dids_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode7_phis_dids_-7"$date,"UTF-8")}               
                }
                 \label{periode7}
 \end{figure}
@@ -7255,37 +7380,37 @@ observées pondérée par les effectifs en migration.
 \begin{figure}[htbp]
         \centering
         \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode8_phis_didf_-7.png}
+                25mm,clip, width=0.5\textwidth]{2026/periode8_phif_dids_-7.png}
         \caption{
-                $\Phi$=\Sexpr{ppp$"periode8_phis_didf_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode8_phis_didf_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode8_phis_didf_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode8_phis_didf_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode8_phis_didf_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode8_phis_didf_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode8_phis_didf_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode8_phis_didf_-7"$date,"UTF-8")}               
+                $\Phi$=\Sexpr{ppp$"periode8_phif_dids_-7"$Phi}, 
+                $\beta$=\Sexpr{ppp$"periode8_phif_dids_-7"$incl}, 
+                $h$=\Sexpr{ppp$"periode8_phif_dids_-7"$prof}, 
+                $O_t$=\Sexpr{ppp$"periode8_phif_dids_-7"$N}, 
+                $O_t\circ$=\Sexpr{ppp$"periode8_phif_dids_-7"$Nsuivis},
+                $N'_{4o}+$=\Sexpr{ppp$"periode8_phif_dids_-7"$plus}, 
+                $N'_{4o}-$=\Sexpr{ppp$"periode8_phif_dids_-7"$minus},
+                date= \Sexpr{iconv(ppp$"periode8_phif_dids_-7"$date,"UTF-8")}               
                }
                 \label{periode8}
 \end{figure}
 
 
-\begin{figure}[htbp]
-        \centering
-        \includegraphics[trim=35mm 40mm 25mm
-                25mm,clip, width=0.5\textwidth]{2026/periode9_phi0_didf_-7.png}
-        \caption{
-                $\Phi$=\Sexpr{ppp$"periode9_phi0_didf_-7"$Phi}, 
-                $\beta$=\Sexpr{ppp$"periode9_phi0_didf_-7"$incl}, 
-                $h$=\Sexpr{ppp$"periode9_phi0_didf_-7"$prof}, 
-                $O_t$=\Sexpr{ppp$"periode9_phi0_didf_-7"$N}, 
-                $O_t\circ$=\Sexpr{ppp$"periode9_phi0_didf_-7"$Nsuivis},
-                $N'_{4o}+$=\Sexpr{ppp$"periode9_phi0_didf_-7"$plus}, 
-                $N'_{4o}-$=\Sexpr{ppp$"periode9_phi0_didf_-7"$minus},
-                date= \Sexpr{iconv(ppp$"periode9_phi0_didf_-7"$date,"UTF-8")}               
-               }
-                \label{periode9}
-\end{figure}
+%\begin{figure}[htbp]
+%        \centering
+%        \includegraphics[trim=35mm 40mm 25mm
+%                25mm,clip, width=0.5\textwidth]{2026/periode9_phi0_dids_-7.png}
+%        \caption{
+%                $\Phi$=\Sexpr{ppp$"periode9_phi0_dids_-7"$Phi}, 
+%                $\beta$=\Sexpr{ppp$"periode9_phi0_dids_-7"$incl}, 
+%                $h$=\Sexpr{ppp$"periode9_phi0_dids_-7"$prof}, 
+%                $O_t$=\Sexpr{ppp$"periode9_phi0_dids_-7"$N}, 
+%                $O_t\circ$=\Sexpr{ppp$"periode9_phi0_dids_-7"$Nsuivis},
+%                $N'_{4o}+$=\Sexpr{ppp$"periode9_phi0_dids_-7"$plus}, 
+%                $N'_{4o}-$=\Sexpr{ppp$"periode9_phi0_dids_-7"$minus},
+%                date= \Sexpr{iconv(ppp$"periode9_phi0_dids_-7"$date,"UTF-8")}               
+%               }
+%                \label{periode9}
+%\end{figure}
 
 \clearpage
 \FloatBarrier
@@ -7299,16 +7424,19 @@ observées pondérée par les effectifs en migration.
        femelles, 60-80cm femelles, >80cm grandes femelles\\ \hline
          $\delta$ & Classes de distance au sonar (2,5m[, (5,7m[, (7,9m[, (9,11m[, (11,13m[ et
         (13,15m[ \\ \hline   
-         $\beta$ & Angle du didson\\ \hline
-         $\Phi$ & Type d'écoulement du barrage , $s$ = surface, $f$ = fond\\
-         \hline $O_t$& Période d'enregistrement de 30 mn\\ \hline
+         $\beta$ & Angle du sonar\\ \hline
+         $\Phi$ & Type d'écoulement du barrage , $s$ = surface, $f$ = fond \\
+         \hline 
+          $s$ & Saison de suivi 2012-2013 ...  \\
+         \hline 
+         $O_t$& Période d'enregistrement de 30 mn\\ \hline
          $O_t\circ$& Période d'enregistrement de 30 mn avec
          visualisation\\\hline
-         $h$ & Altitude du didson en NGF69 \\ \hline
-         $N'_{4o}(t,\tau,\delta,k)$ & Dévalaison observée dans le champ de
-           détection du didson sur la vanne 4\\ \hline
-         $N_{4o}(t,\tau,\delta,k)$ & Dévalaison réelle dans le champ de
-        détection du didson sur la vanne 4, c'est à dire corrigée des problèmes
+         $h$ & Altitude du sonar en NGF69 \\ \hline
+         $N'_{4o}(t,\tau,\delta,k,s)$ & Dévalaison observée dans le champ de
+           détection du sonar sur la vanne 4\\ \hline
+         $N_{4o}(t,\tau,\delta,k,s)$ & Dévalaison réelle dans le champ de
+        détection du sonar sur la vanne 4, c'est à dire corrigée des problèmes
         d'efficacité de détection\\ \hline      
          $N_4(t,\tau)$ & Dévalaison sur l'ensemble de la vanne 4\\ \hline   
          $N(t,\tau)$ & Dévalaison au pas de temps $t$ pour la
@@ -7329,22 +7457,22 @@ observées pondérée par les effectifs en migration.
       $F(t,k,\Lambda,\lambda)$ & Fonction de répartition verticale des
      anguilles\\ \hline
        $l$ & Largeur de la vanne\\ \hline
-      $\widehat{E(\delta,\tau,k)}$ & Efficacité du didson calculée par un
+      $\widehat{E(\delta,\tau,k,s)}$ & Efficacité du sonar calculée par un
      glm\\ \hline
-      $\bar{E_k}$ & Efficacité moyenne du didson pour chaque position k\\ \hline
+      $\bar{E_k}$ & Efficacité moyenne du sonar pour chaque position k\\ \hline
       $\rho_k$ & Facteur de correction des effectifs pour tenir compte de la
      minute perdue par demie-heure lorsque le rotateur est actionné\\ \hline
       $\mu$ & Pourcentage d'anguilles migrant de jour\\ \hline
       $\Lambda$ & Coefficient donnant le rapport entre la hauteur de la fenêtre
-     de migration au droit du didson et la hauteur de la vanne\\ \hline
+     de migration au droit du sonar et la hauteur de la vanne\\ \hline
       $\lambda$ & Coefficient donnant le rapport entre la hauteur de la fenêtre
-     de migration au droit du didson et la charge (hauteur d'eau) sur le volet\\ \hline
+     de migration au droit du sonar et la charge (hauteur d'eau) sur le volet\\ \hline
       $\hat{P}(N)$ & Effectifs modélisés\\ \hline
       $\odot$ & Période de suivi complet sans problème de qualité\\ \hline
       $\otimes$ & Période de suivi extrapolée, problème d'enregistrement
         ou de qualité\\ \hline
       $\oslash$ & Périodes sans problème de qualité mais avec un mauvais
-        positionnement du didson (les périodes $\oslash$ sont inclues dans
+        positionnement du sonar (les périodes $\oslash$ sont inclues dans
         $\otimes$)\\ \hline
      $\oplus$ & Période sans donnée pendant laquelle les effectifs sont
      extrapolés à partir des données des jours voisins.\\
@@ -7491,7 +7619,7 @@ observées pondérée par les effectifs en migration.
                 \si{\cubic\metre\per\second} (x10 pour des raisons graphiques).
                 En rouge \textcolor{red}{\rule{3mm}{0.5mm}} débit de la
                 vanne 4. Les barres en gris et marron indiquent la position
-                verticale du didson.
+                verticale du sonar.
                 Les rectangles en arrière plan indiquent les problèmes
                 d'acquisition (en jaune), de qualité (en orange) ou
                 d'écriture disque (en vert).}
@@ -7506,7 +7634,7 @@ observées pondérée par les effectifs en migration.
   pleins) et corrigés (traits pointillés) de l'augmentation de la taille du
   faisceau  en fonction de la distance, pour l'ensemble des saisons et les deux classes de distance. 
   Les cercles jaunes correspondent au maximum observé pour
-  les effectifs corrigées (pas toujours au plus près du didson).}
+  les effectifs corrigées (pas toujours au plus près du sonar).}
   \label{nombre_taille_distance}
 \end{figure}
 %=====================================================================
@@ -7514,7 +7642,7 @@ observées pondérée par les effectifs en migration.
   \centering
   \includegraphics[width=\linewidth,keepaspectratio]{2026/efficacite}
   \caption[Efficacité]{Efficacité en fonction de la taille des anguilles et de
-  la distance au didson, commune aux deux positions du sonar, fond et surface.}
+  la distance au sonar, commune aux deux positions du sonar, fond et surface.}
   \label{efficacite}
 \end{figure}
 %=====================================================================
@@ -7538,8 +7666,8 @@ observées pondérée par les effectifs en migration.
   carré.
   Les polygones d'isodensité permettent de mettre en évidence la relation
   distance - taille (les plus petites anguilles ne sont visibles que près du
-  didson). Les données correspondent à toutes les anguilles enregistrées depuis
-  2012 pour une position du didson au fond.}
+  sonar). Les données correspondent à toutes les anguilles enregistrées depuis
+  2012 pour une position du sonar au fond.}
   \label{taille_distance_vannefond}
 \end{figure}
 %=====================================================================
@@ -7552,8 +7680,8 @@ observées pondérée par les effectifs en migration.
   carré.
   Les polygones d'isodensité permettent de mettre en évidence la relation
   distance - taille (les plus petites anguilles ne sont visibles que près du
-  didson). Les données correspondent à toutes les anguilles enregistrées depuis
-  2012 pour une position du didson en surface.}
+  sonar). Les données correspondent à toutes les anguilles enregistrées depuis
+  2012 pour une position du sonar en surface.}
   \label{taille_distance_volet}
 \end{figure}
 %=====================================================================
@@ -7564,7 +7692,7 @@ observées pondérée par les effectifs en migration.
  \begin{table}[htbp]
 \centering
 \caption[Efficacités moyennes historiques]{Efficacités moyennes calculées lors
-des précédents rapports pour les différentes positions du didson pour les 7
+des précédents rapports pour les différentes positions du sonar pour les 7
 permières saisons de suivi. * Hors problèmes de concentrateur.}
 \label{tab_efficacite_historique}
 \begin{tabular}{rrr}
